@@ -4,6 +4,7 @@
 .lockrow input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:12px 16px;border-radius:9999px;border:1px solid var(--hairline);background:var(--glass);color:var(--ink)}
 .lockrow input:focus{outline:2px solid var(--brand-pink);outline-offset:2px}
 .lockmsg{min-height:22px;font-size:14px;color:var(--brand-pink);margin:0}
+code{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="azul">
@@ -756,10 +757,11 @@ code{overflow-wrap:anywhere}
       <p class="note"><b>Dois hífens, não travessão.</b> Celular e bloco de notas costumam trocar <code>--</code> por “—”. No terminal, <code>claude —resume</code> com travessão dá erro: são dois hífens colados.</p>
 
       <div class="zg-card zg-card--degrade card-ink">
-        <p class="overline" style="margin-bottom:8px;color:#fff">Regra da Zinga</p>
-        <h4 class="h2" style="margin-bottom:12px">Passou de 80% de contexto, <span style="color:#fff">/compact.</span></h4>
-        <p style="color:#ffffffd9;max-width:46em">O contexto é a memória de trabalho da conversa. Quanto mais cheia, mais o Claude esquece instruções do começo, mais erra e mais cota gasta a cada mensagem. O Claude Code até compacta sozinho, mas só perto do limite, quando a qualidade já caiu. Por isso a regra é nossa, não da ferramenta: confira com <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/context</code> e, passou de 80%, rode <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/compact</code> dizendo o que precisa ficar. Se a próxima tarefa é outro assunto, <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/clear</code> é melhor que compactar.</p>
-        <p style="color:#ffffffd9;max-width:46em;margin-top:12px"><b style="color:#fff">Para não precisar lembrar:</b> digite <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/statusline mostre a porcentagem de contexto usada</code> e o número fica fixo no rodapé do Code. Antes de compactar uma conversa importante, salve o resumo no segundo cérebro (prompt 2.6).</p>
+        <p class="overline" style="margin-bottom:8px;color:#fff">Memória da conversa</p>
+        <h4 class="h2" style="margin-bottom:12px">Contexto cheio, <span style="color:#fff">resposta pior.</span></h4>
+        <p style="color:#ffffffd9;max-width:46em">O contexto é a memória de trabalho da conversa. Tudo que entra nele (mensagens, arquivos lidos, resultados) é relido a cada nova mensagem. Quanto mais cheio e misturado, mais o Claude se perde em instruções antigas, mais erra e mais cota gasta. Confira com <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/context</code> e deixe o número fixo no rodapé com <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/statusline mostre a porcentagem de contexto usada</code>.</p>
+        <p style="color:#ffffffd9;max-width:46em;margin-top:12px"><b style="color:#fff">E os 80%?</b> É a referência que circula nos vídeos do YouTube, de quando a memória do Claude Code era de 200 mil tokens e ele compactava tarde. A documentação oficial de hoje não fala em 80%: a maioria dos modelos tem 1 milhão de tokens e o Claude Code compacta sozinho perto do limite. Ou seja, ficar sem espaço ficou raro. Sujar a conversa com assunto misturado continua sendo o problema.</p>
+        <p style="color:#ffffffd9;max-width:46em;margin-top:12px"><b style="color:#fff">O que a documentação recomenda:</b> <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/clear</code> entre tarefas diferentes, sempre. <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/compact</code> com foco quando a mesma tarefa ficou longa. E corrigiu duas vezes e continua errado? <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/clear</code> e um pedido novo, já com o que você aprendeu, em vez da terceira correção. Antes de limpar uma conversa importante, salve o resumo no segundo cérebro (prompt 2.6).</p>
       </div>
 
       <div class="gbox"><table class="gloss">
@@ -1446,7 +1448,7 @@ code{overflow-wrap:anywhere}
     <ul class="check">
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Dizer se uma tarefa é para o Claude ou para o Claude Code.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Escolher modelo, modo e acompanhar o próprio limite de uso.</li>
-      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Usar /context, /compact, /clear e /rewind na hora certa, sem deixar o contexto passar de 80%.</li>
+      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Usar /context, /compact, /clear e /rewind na hora certa, sem deixar a conversa misturar assuntos.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Abrir o projeto ou a pasta certa antes de pedir qualquer coisa.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Montar a pasta de um cliente no padrão, com AGENTS.md e context/.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Achar onde o Claude salvou um arquivo.</li>
