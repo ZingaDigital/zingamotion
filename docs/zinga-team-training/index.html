@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="azul">
 <head>
@@ -287,9 +288,9 @@ a{color:inherit}
 
 .overline{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .display{font-size:clamp(44px,6.4vw,72px);line-height:1;font-weight:900;letter-spacing:-.01em;margin:0;text-wrap:balance}
-.h1{font-size:clamp(30px,3.6vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
-.h2{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em;margin:0}
-.h3{font-size:18px;line-height:24px;font-weight:600;margin:0}
+.h1{font-size:clamp(30px,3.6vw,40px);line-height:1.15;font-weight:900;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.h2{font-size:24px;line-height:30px;font-weight:900;letter-spacing:-.01em;margin:0}
+.h3{font-size:18px;line-height:24px;font-weight:900;margin:0}
 .acc{color:var(--accent)}
 .muted{color:var(--ink-muted)}
 .body-sm{font-size:14px;line-height:21px}
@@ -385,7 +386,7 @@ code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;min-width:680px}
 th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--hairline);vertical-align:top}
 thead th{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-tr.grp th{background:linear-gradient(90deg,#002140,#052b4f);color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
+tr.grp th{background:linear-gradient(90deg,#002140,#052b4f);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.01em}
 td:first-child{white-space:nowrap;font-weight:900;color:var(--brand-pink)}
 td:last-child{color:var(--ink-muted)}
 tbody tr:last-child td{border-bottom:0}
@@ -474,8 +475,19 @@ tbody tr:last-child td{border-bottom:0}
 .gloss td:last-child{color:var(--ink-muted)}
 .gbox{overflow-x:auto;border-radius:16px;border:1px solid var(--hairline);background:var(--glass)}
 
+.topic .mock b,.topic .mock strong{color:#fff}
+.topic > *,.duo > *,.cols > *,.mock .row > *{min-width:0}
+.files{white-space:pre-wrap;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+.feats .zg-card{padding:22px}
+.feats .zg-marker{font-size:28px;margin-bottom:12px}
 @media (max-width:960px){
   .shot,.shot.narrow,.duo,.trio{grid-template-columns:1fr}
+  #design-system .grid2{grid-template-columns:1fr 1fr!important}
+}
+@media (max-width:600px){
+  #design-system .grid2{grid-template-columns:1fr!important}
+  .gloss td:first-child,.gloss td:nth-child(2){white-space:normal}
 }
 
 </style>
@@ -541,7 +553,7 @@ tbody tr:last-child td{border-bottom:0}
         <a class="pill" href="#guia">Começar o guia</a>
         <span>Caxias do Sul · RS · novembro/2026</span>
       </div>
-      <p class="capa-src">Baseado nos vídeos de Eli Rigobeli (<a href="https://www.youtube.com/watch?v=gNC3Tyhr0P8">novo Claude</a>) e Bruno Camargo (<a href="https://youtu.be/wl1ejtdV-O8">segundo cérebro</a>), no Manual Operacional do Notion e em prints reais do app da Zinga.</p>
+      <p class="capa-src">Baseado no Manual Operacional do Notion e em prints reais do app da Zinga.</p>
     </div>
   </div>
 </header>
@@ -567,12 +579,12 @@ tbody tr:last-child td{border-bottom:0}
       <p class="lead">Cada tela vem com um print real do app da Zinga e a explicação de cada botão. Onde não há print, uma ilustração marcada como tal mostra a ideia. Nomes de menu podem mudar com atualizações do app.</p>
     </div>
     <div class="grid3">
-      <a class="zg-card zg-card--azul card-ink" href="#p1" style="text-decoration:none"><div class="zg-marker">1.</div><h3 class="h3" style="margin-bottom:6px">Conhecendo o app</h3><p class="muted">Tela inicial, barra lateral, modelos, modos e limite de uso.</p></a>
+      <a class="zg-card zg-card--azul card-ink" href="#p1" style="text-decoration:none"><div class="zg-marker">1.</div><h3 class="h3" style="margin-bottom:6px">Conhecendo o app</h3><p class="muted">Claude ou Claude Code, tela inicial, modelos, modos, limite, comandos e tudo que ele faz.</p></a>
       <a class="zg-card zg-card--azul card-ink" href="#p2" style="text-decoration:none"><div class="zg-marker">2.</div><h3 class="h3" style="margin-bottom:6px">Onde o Claude trabalha</h3><p class="muted">Projetos, pastas, ambientes, saídas e a estrutura de pastas da Zinga.</p></a>
-      <a class="zg-card zg-card--azul card-ink" href="#p3" style="text-decoration:none"><div class="zg-marker">3.</div><h3 class="h3" style="margin-bottom:6px">Turbinando o Claude</h3><p class="muted">Skills, conectores, navegador, design system e rotinas.</p></a>
+      <a class="zg-card zg-card--azul card-ink" href="#p3" style="text-decoration:none"><div class="zg-marker">3.</div><h3 class="h3" style="margin-bottom:6px">Turbinando o Claude</h3><p class="muted">Skills, conectores, navegador, design system (o que é e como criar) e rotinas.</p></a>
       <a class="zg-card zg-card--azul card-ink" href="#p4" style="text-decoration:none"><div class="zg-marker">4.</div><h3 class="h3" style="margin-bottom:6px">Trabalho em paralelo</h3><p class="muted">Conversa lateral, tarefas em segundo plano, projetos com threads.</p></a>
-      <a class="zg-card zg-card--azul card-ink" href="#p5" style="text-decoration:none"><div class="zg-marker">5.</div><h3 class="h3" style="margin-bottom:6px">GitHub do zero</h3><p class="muted">Commit, branch, push e pull request explicados com o dia a dia da agência.</p></a>
-      <a class="zg-card zg-card--degrade card-ink" href="#p6" style="text-decoration:none"><div class="zg-marker zg-marker--branco">6.</div><h3 class="h3" style="margin-bottom:6px">Modo Pro</h3><p style="color:#ffffffd9">Do repositório ao site no ar: GitHub, prévia, Netlify e domínio, com o site da Zinga como exemplo.</p></a>
+      <a class="zg-card zg-card--azul card-ink" href="#p5" style="text-decoration:none"><div class="zg-marker">5.</div><h3 class="h3" style="margin-bottom:6px">GitHub do zero</h3><p class="muted">Commit, branch e pull request em detalhe: o que são, pra que servem e como funcionam.</p></a>
+      <a class="zg-card zg-card--degrade card-ink" href="#p6" style="text-decoration:none"><div class="zg-marker zg-marker--branco">6.</div><h3 class="h3" style="margin-bottom:6px">Modo Pro</h3><p style="color:#ffffffd9">Do repositório ao site no ar: GitHub, prévia, Cloudflare e domínio, com o site da Zinga como exemplo.</p></a>
     </div>
   </div>
 </section>
@@ -583,8 +595,41 @@ tbody tr:last-child td{border-bottom:0}
   <div class="wrap">
     <div class="part-head"><span class="num">1.</span><p class="overline">Parte 1</p><h2 class="h1">Conhecendo <span class="acc">o app.</span></h2><p class="lead">Antes de pedir qualquer coisa, saber onde fica cada botão. Esta parte é a visita guiada.</p></div>
 
+    <article class="topic" id="claude-code">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-dividida"/></svg></div><div><p class="overline">1.1 · Claude e Claude Code</p><h3 class="h2">O mesmo cérebro, dois jeitos de trabalhar</h3></div></header>
+      <div class="prose">
+        <p>Claude e Claude Code não são duas inteligências diferentes. Os dois usam os mesmos modelos (Opus, Sonnet, Haiku) e gastam a <b>mesma cota</b> do plano. O que muda é <b>onde</b> o Claude trabalha e <b>o que</b> ele entrega.</p>
+        <p><b>Claude</b> (o app de conversa) é o colega de agência: você descreve o resultado que quer e ele pesquisa, escreve, monta planilha, apresentação, documento ou peça visual, e devolve pronto. Ele também consegue trabalhar numa pasta do seu computador, usar o navegador e os apps conectados. O antigo modo <b>Cowork</b> está sendo juntado à conversa: aos poucos, as contas deixam de ver os botões “Chat” e “Cowork” e passam a ter uma conversa só, que decide sozinha quando precisa de mais ferramentas.</p>
+        <p><b>Claude Code</b> é o Claude trabalhando <b>dentro de um projeto</b>: uma pasta de arquivos que cresce com o tempo, normalmente guardada no GitHub. Ele lê o projeto inteiro, edita vários arquivos de uma vez, roda programas para testar o que fez e guarda cada mudança como versão (commit). Fica na aba <b>Code</b> do app, em claude.ai/code, no celular e no terminal.</p>
+      </div>
+      <div class="gbox"><table class="gloss">
+        <thead><tr><th></th><th>Claude</th><th>Claude Code</th></tr></thead>
+        <tbody>
+          <tr><td>Pense nele como</td><td>Atendimento e criação</td><td>Produção com histórico</td></tr>
+          <tr><td>Trabalha em</td><td colspan="1" style="color:var(--ink-muted);font-weight:500;white-space:normal">Conversa, projetos do Claude, uma pasta do computador e apps conectados</td><td>Um repositório do GitHub (na nuvem) ou uma pasta do computador (local)</td></tr>
+          <tr><td>Entrega</td><td style="color:var(--ink-muted);font-weight:500;white-space:normal">Texto, documento, planilha, apresentação, design, pesquisa</td><td>Arquivos alterados no projeto, versionados, prontos para revisão</td></tr>
+          <tr><td>Memória do projeto</td><td style="color:var(--ink-muted);font-weight:500;white-space:normal">Instruções e arquivos do Projeto, memória das conversas</td><td>O arquivo CLAUDE.md dentro do repositório, que ele lê sempre</td></tr>
+          <tr><td>Histórico</td><td style="color:var(--ink-muted);font-weight:500;white-space:normal">A conversa</td><td>Commits no GitHub: dá para ver e desfazer cada mudança</td></tr>
+          <tr><td>Na Zinga</td><td style="color:var(--ink-muted);font-weight:500;white-space:normal">Posts, campanhas, roteiros, relatórios, propostas, organização de pastas</td><td>Site zinga.digital, motion renderizado por código (zingamotion), design system</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cols">
+        <div class="how"><p class="overline">Use o Claude quando</p><ul>
+          <li>O resultado é uma entrega: um texto, uma apresentação, uma pesquisa.</li>
+          <li>Você vai usar e seguir em frente, sem precisar de versões depois.</li>
+          <li>Precisa dos apps conectados: Drive, Gmail, Canva, Magnific.</li>
+        </ul></div>
+        <div class="how"><p class="overline">Use o Claude Code quando</p><ul>
+          <li>O trabalho é um projeto que cresce: site, sistema, biblioteca de motion.</li>
+          <li>Você quer saber, meses depois, o que mudou, quando e por quê.</li>
+          <li>A tarefa é longa e pode rodar na nuvem enquanto você faz outra coisa.</li>
+        </ul></div>
+      </div>
+      <p class="tip"><b>Na nuvem ou local?</b> No Code, a sessão na <b>nuvem</b> roda num computador da Anthropic em cima do GitHub e continua com o notebook fechado: boa para tarefa bem definida. A sessão <b>local</b> mexe nos arquivos da sua máquina e responde mais rápido: boa quando você ainda está descobrindo o caminho e quer corrigir a rota a cada passo (ver 2.2).</p>
+    </article>
+
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-social"/></svg></div><div><p class="overline">1.1 · Tela inicial</p><h3 class="h2">A casa do Claude</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-social"/></svg></div><div><p class="overline">1.2 · Tela inicial</p><h3 class="h2">A casa do Claude</h3></div></header>
       <figure class="shot">
         <div class="frame"><img src="img/01-tela-inicial-barra-lateral.jpg" alt="Tela inicial do app Claude com barra lateral e caixa de mensagem" loading="lazy"></div>
         <figcaption>
@@ -605,7 +650,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">1.2 · Barra lateral no modo Code</p><h3 class="h2">Conversas organizadas por lugar</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">1.3 · Barra lateral no modo Code</p><h3 class="h2">Conversas organizadas por lugar</h3></div></header>
       <figure class="shot narrow">
         <div class="frame cap-max"><img src="img/02b-barra-lateral-code.jpg" alt="Barra lateral do modo Code com grupos por projeto e ambiente" loading="lazy"></div>
         <figcaption>
@@ -624,7 +669,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-estrategia"/></svg></div><div><p class="overline">1.3 · Modelos</p><h3 class="h2">Qual cérebro usar em cada tarefa</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-estrategia"/></svg></div><div><p class="overline">1.4 · Modelos</p><h3 class="h2">Qual cérebro usar em cada tarefa</h3></div></header>
       <figure class="shot narrow">
         <div class="frame"><img src="img/31-seletor-modelo.jpg" alt="Seletor de modelo com Opus, Sonnet, Fable, Haiku, esforço e modo rápido" loading="lazy"></div>
         <figcaption>
@@ -643,7 +688,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">1.4 · Modos de permissão</p><h3 class="h2">Quanta liberdade o Claude tem</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">1.5 · Modos de permissão</p><h3 class="h2">Quanta liberdade o Claude tem</h3></div></header>
       <figure class="shot narrow">
         <div class="frame"><img src="img/09-modo-plano.jpg" alt="Menu de modo com Automático, Aceitar edições e Plano" loading="lazy"></div>
         <figcaption>
@@ -660,7 +705,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-medidor"/></svg></div><div><p class="overline">1.5 · Uso e limite</p><h3 class="h2">O plano tem cota, e ela acaba</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-medidor"/></svg></div><div><p class="overline">1.6 · Uso e limite</p><h3 class="h2">O plano tem cota, e ela acaba</h3></div></header>
       <figure class="shot">
         <div class="frame"><img src="img/32-uso-e-limite.jpg" alt="Tela de uso com limite semanal e créditos de uso" loading="lazy"></div>
         <figcaption>
@@ -675,6 +720,68 @@ tbody tr:last-child td{border-bottom:0}
         </figcaption>
       </figure>
     </article>
+    <article class="topic" id="funcionalidades">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-mais"/></svg></div><div><p class="overline">1.7 · Funcionalidades</p><h3 class="h2">Tudo que o Claude faz hoje</h3></div></header>
+      <p>O mapa geral. Cada item tem a sua seção no guia; aqui é para saber que existe antes de precisar.</p>
+      <div class="grid3 feats"><div class="zg-card zg-card--branco"><div class="zg-marker">01</div><h4 class="h3" style="margin-bottom:6px">Tarefa inteira</h4><p class="muted">Descreva o resultado, não os passos. Ele pesquisa, lê arquivos, roda código e junta tudo. Pergunta rápida continua tendo resposta rápida.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">02</div><h4 class="h3" style="margin-bottom:6px">Arquivos prontos</h4><p class="muted">Documento Word, planilha com fórmulas funcionando e apresentação que abre no PowerPoint. Você baixa e usa onde quiser.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">03</div><h4 class="h3" style="margin-bottom:6px">Design, Slides e Docs</h4><p class="muted">Peças na identidade da marca, apresentações e documentos vivos, editáveis pela equipe. Exporta em PDF, PPTX, Google Slides e manda para o Canva.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">04</div><h4 class="h3" style="margin-bottom:6px">Pesquisa profunda</h4><p class="muted">Digite /deep-research ou + → Pesquisa. Ele consulta dezenas de fontes e entrega um relatório com links.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">05</div><h4 class="h3" style="margin-bottom:6px">Projetos</h4><p class="muted">Pasta com instruções e arquivos fixos por cliente. Toda conversa dentro dela já sabe o contexto (ver 2.1).</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">06</div><h4 class="h3" style="margin-bottom:6px">Memória e instruções</h4><p class="muted">Ele lembra de conversas anteriores, e você define como ele deve escrever em Configurações → Seu Claude.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">07</div><h4 class="h3" style="margin-bottom:6px">Conectores</h4><p class="muted">Drive, Gmail, Agenda, Canva, Magnific, Firecrawl e outros. Ele busca e age nesses apps durante a tarefa (ver 3.3).</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">08</div><h4 class="h3" style="margin-bottom:6px">Skills e plugins</h4><p class="muted">O jeito Zinga de fazer cada tarefa, guardado e reutilizável. Plugins juntam skills e conectores por função (ver 3.2).</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">09</div><h4 class="h3" style="margin-bottom:6px">Pasta do computador</h4><p class="muted">No app de computador, ele lê, organiza e cria arquivos numa pasta liberada por você (ver 2.7).</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">10</div><h4 class="h3" style="margin-bottom:6px">Navegador e tela</h4><p class="muted">Abre sites, clica e preenche, pelo navegador do app ou pelo Chrome. Nos planos Pro, Max e Ultra também usa outros apps do computador.</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">11</div><h4 class="h3" style="margin-bottom:6px">Rotinas</h4><p class="muted">Tarefas com horário marcado, que rodam na nuvem mesmo com o computador desligado (ver 3.6).</p></div><div class="zg-card zg-card--branco"><div class="zg-marker">12</div><h4 class="h3" style="margin-bottom:6px">No celular</h4><p class="muted">A tarefa começada no computador aparece no app do celular: dá para acompanhar, responder e mudar a direção de qualquer lugar.</p></div></div>
+      <p class="tip"><b>Como pedir:</b> diga o resultado (“uma apresentação de 10 slides”), o formato (Word, PDF, mensagem para colar no WhatsApp) e de onde ele tira a informação (este arquivo, aquela pasta do Drive, o site do cliente). Quanto mais claro o pedido, menos idas e vindas, e menos cota gasta.</p>
+    </article>
+    <article class="topic" id="comandos">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">1.8 · Comandos e atalhos</p><h3 class="h2">O painel de controle do Claude Code</h3></div></header>
+      <p>No Claude Code, tudo que começa com <code>/</code> é um comando: você digita no campo de mensagem e ele age na hora, sem gastar uma resposta do Claude. Digite só a barra para ver a lista completa. Estes são os que a equipe vai usar toda semana.</p>
+      <div class="gbox"><table class="gloss">
+        <thead><tr><th>Comando</th><th>Em uma frase</th><th>Quando usar</th></tr></thead>
+        <tbody>
+          <tr><td>/context</td><td>Mostra a memória</td><td>Um quadro colorido com quanto da memória da conversa já foi ocupado e por quê. Olhe antes de começar uma tarefa grande.</td></tr>
+          <tr><td>/compact</td><td>Faz a faxina</td><td>Resume a conversa e libera espaço, sem perder o fio da tarefa. Aceita foco: <code>/compact mantenha as decisões de layout e a lista de pendências</code>.</td></tr>
+          <tr><td>/clear</td><td>Começa do zero</td><td>Abre uma conversa nova, com a memória vazia. Use ao trocar de assunto. Depois dele, o Claude não lembra da conversa anterior: pedir “me dá o contexto da conversa anterior” não funciona. Para voltar nela, use /resume.</td></tr>
+          <tr><td>/rewind</td><td>Volta no tempo</td><td>Desfaz a conversa, os arquivos ou os dois até um ponto anterior (checkpoint). Atalho: <kbd>Esc</kbd> duas vezes com o campo vazio. Não desfaz o que já saiu do computador, como um push ou um e-mail enviado.</td></tr>
+          <tr><td>/resume</td><td>Retoma conversa</td><td>Abre a lista de conversas anteriores para continuar de onde parou. No terminal, antes de abrir o Claude: <code>claude --resume</code> mostra a lista e <code>claude --continue</code> volta direto na última.</td></tr>
+          <tr><td>/model</td><td>Troca o modelo</td><td>Alterna entre Haiku, Sonnet e Opus. Com as setas para os lados, ajusta o esforço. Haiku no rápido, Sonnet no dia a dia, Opus no difícil.</td></tr>
+          <tr><td>/usage</td><td>Mostra a cota</td><td>Quanto do limite da sessão e da semana já foi usado. É a mesma tela da parte 1.6, sem sair do Code.</td></tr>
+          <tr><td>/plan</td><td>Planeja antes</td><td>Entra no modo plano: o Claude pesquisa e propõe o passo a passo, e só mexe em arquivo depois que você aprovar.</td></tr>
+          <tr><td>/init</td><td>Cria o manual</td><td>Lê o projeto e escreve um CLAUDE.md inicial. Na Zinga, revise e aponte para o AGENTS.md da pasta (parte 2.5).</td></tr>
+          <tr><td>/memory</td><td>Edita a memória</td><td>Abre o CLAUDE.md e a memória automática para corrigir o que o Claude guarda entre conversas.</td></tr>
+          <tr><td>/btw</td><td>Pergunta de lado</td><td>Tira uma dúvida rápida sem que a pergunta entre na conversa principal.</td></tr>
+          <tr><td>/mcp e /skills</td><td>Lista as ferramentas</td><td>Mostram os conectores ligados (e quais caíram) e as skills disponíveis.</td></tr>
+          <tr><td>/help</td><td>Ajuda</td><td>Lista todos os comandos da versão instalada.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>Dois hífens, não travessão.</b> Celular e bloco de notas costumam trocar <code>--</code> por “—”. No terminal, <code>claude —resume</code> com travessão dá erro: são dois hífens colados.</p>
+
+      <div class="zg-card zg-card--degrade card-ink">
+        <p class="overline" style="margin-bottom:8px;color:#fff">Regra da Zinga</p>
+        <h4 class="h2" style="margin-bottom:12px">Passou de 80% de contexto, <span style="color:#fff">/compact.</span></h4>
+        <p style="color:#ffffffd9;max-width:46em">O contexto é a memória de trabalho da conversa. Quanto mais cheia, mais o Claude esquece instruções do começo, mais erra e mais cota gasta a cada mensagem. O Claude Code até compacta sozinho, mas só perto do limite, quando a qualidade já caiu. Por isso a regra é nossa, não da ferramenta: confira com <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/context</code> e, passou de 80%, rode <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/compact</code> dizendo o que precisa ficar. Se a próxima tarefa é outro assunto, <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/clear</code> é melhor que compactar.</p>
+        <p style="color:#ffffffd9;max-width:46em;margin-top:12px"><b style="color:#fff">Para não precisar lembrar:</b> digite <code style="background:#ffffff26;border-color:#ffffff40;color:#fff">/statusline mostre a porcentagem de contexto usada</code> e o número fica fixo no rodapé do Code. Antes de compactar uma conversa importante, salve o resumo no segundo cérebro (prompt 2.6).</p>
+      </div>
+
+      <div class="gbox"><table class="gloss">
+        <thead><tr><th>Atalho</th><th>Faz o quê</th><th>Detalhe</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Esc</kbd></td><td>Interrompe</td><td>Para o Claude no meio, mantendo o que já foi feito. Corrija o rumo e mande seguir. Melhor que esperar ele terminar errado.</td></tr>
+          <tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>Rascunho ou rewind</td><td>Com texto no campo, limpa o rascunho (a seta para cima traz de volta). Com o campo vazio, abre o /rewind.</td></tr>
+          <tr><td><kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Troca o modo</td><td>Alterna entre pedir permissão, aceitar edições e plano (parte 1.5).</td></tr>
+          <tr><td><kbd>@</kbd></td><td>Aponta arquivo</td><td>Digite @ e o começo do nome para o Claude ler aquele arquivo, em vez de colar o conteúdo na mensagem.</td></tr>
+          <tr><td><kbd>!</kbd></td><td>Roda no terminal</td><td>No começo da mensagem, executa um comando direto (<code>!git status</code>) e o Claude vê o resultado.</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Cola imagem</td><td>Cola um print da área de transferência. No Windows, se não funcionar, <kbd>Alt</kbd> + <kbd>V</kbd>.</td></tr>
+          <tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Pula linha</td><td>Escreve em várias linhas sem enviar. Em qualquer terminal, <kbd>\</kbd> seguido de <kbd>Enter</kbd> também funciona.</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>R</kbd></td><td>Busca o histórico</td><td>Procura um pedido que você já fez para reaproveitar.</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>P</kbd></td><td>Troca o modelo</td><td>Sem apagar o que você está digitando. No Mac, <kbd>Option</kbd> + <kbd>P</kbd>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <p class="overline" style="margin-top:8px">Dicas que economizam cota e retrabalho</p>
+      <div class="grid3 feats">
+        <div class="zg-card zg-card--branco"><div class="zg-marker">01</div><h4 class="h3" style="margin-bottom:6px">Uma tarefa por conversa</h4><p class="muted">Terminou o post e vai fazer o relatório? /clear. Conversa misturada lota a memória e confunde o Claude.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">02</div><h4 class="h3" style="margin-bottom:6px">Plano antes do grande</h4><p class="muted">Tarefa que mexe em muitos arquivos começa no modo plano. Ler o plano custa um minuto; desfazer custa a tarde.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">03</div><h4 class="h3" style="margin-bottom:6px">Interrompa cedo</h4><p class="muted">Viu que ele foi para o lado errado? Esc na hora e corrija. Cada minuto no caminho errado é cota jogada fora.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">04</div><h4 class="h3" style="margin-bottom:6px">Regra repetida vai pro manual</h4><p class="muted">Corrigiu a mesma coisa duas vezes? Peça: “acrescente essa regra no AGENTS.md”. Na próxima conversa ele já sabe.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">05</div><h4 class="h3" style="margin-bottom:6px">Peça a prova</h4><p class="muted">“Mostre um print no celular de 390 px”, “abra a prévia e confira o formulário”. Não aceite “pronto” sem ver.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">06</div><h4 class="h3" style="margin-bottom:6px">Feche com resumo</h4><p class="muted">Antes do /clear ou de encerrar o dia, peça o resumo da sessão em context/sessoes/. É o que faz o segundo cérebro crescer.</p></div>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -947,20 +1054,52 @@ tbody tr:last-child td{border-bottom:0}
       </div>
     </article>
 
-    <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-paleta"/></svg></div><div><p class="overline">3.5 · Sistema de design</p><h3 class="h2">Tudo que o Claude cria já sai na marca</h3></div></header>
-      <figure class="shot">
-        <div class="frame"><img src="img/26-sistema-de-design-menu.jpg" alt="Menu sistema de design com Zinga Cowork" loading="lazy"></div>
-        <figcaption>
-          <p class="overline">Print 26 · + → Sistema de design</p>
-          <ol class="explain">
-            <li><span><b>Zinga Cowork:</b> o design system da agência. Marque antes de pedir apresentação, post ou página, e o Claude usa cores, fontes, logo, cards e ícones oficiais.</span></li>
-            <li><span><b>Gerenciar sistemas de design:</b> abre a lista em Configurações para editar.</span></li>
-            <li><span><b>Novo design system:</b> cria um para um cliente, a partir do logo e das cores ou de um site.</span></li>
-          </ol>
-          <p class="tip"><b>No Claude Code</b> o mesmo design system está no repositório design-system-zinga. Este manual foi montado com ele.</p>
-        </figcaption>
-      </figure>
+    <article class="topic" id="design-system">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-paleta"/></svg></div><div><p class="overline">3.5 · Design system</p><h3 class="h2">O manual da marca que a IA consegue usar</h3></div></header>
+      <div class="prose">
+        <p><b>O que é.</b> Design system é o conjunto de regras e peças prontas de uma marca: cores, fontes, tamanhos, espaçamentos, botões, cards, ícones, logos e modelos de página. Parece um manual de marca, com uma diferença importante: o manual em PDF é feito para uma pessoa ler; o design system é feito para ser <b>usado</b>. O Claude lê e aplica sozinho em tudo que cria.</p>
+        <p><b>Pra que serve.</b> Sem design system, cada pedido sai com uma cara: um rosa parecido, outra fonte, um card diferente. Com ele, a apresentação, o post, a landing e o motion saem iguais, com os hex oficiais (#002140 e #F50953), a fonte certa e o logo vetorial, não uma imitação. E quando a marca muda, muda num lugar só.</p>
+      </div>
+      <div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="zg-card zg-card--branco"><div class="zg-marker">01</div><h4 class="h3" style="margin-bottom:6px">Cores</h4><p class="muted">Os códigos exatos de cada cor e onde cada uma entra: fundo, texto, destaque.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">02</div><h4 class="h3" style="margin-bottom:6px">Tipografia</h4><p class="muted">A fonte, os pesos e os tamanhos de título, texto e legenda.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">03</div><h4 class="h3" style="margin-bottom:6px">Componentes</h4><p class="muted">Peças prontas: card, ícone, botão, marcador numérico, logo.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">04</div><h4 class="h3" style="margin-bottom:6px">Modelos</h4><p class="muted">Páginas inteiras: capa, conteúdo, processo, depoimento, story.</p></div>
+      </div>
+      <div class="duo">
+        <div class="prose">
+          <p><b>O da Zinga.</b> Está no repositório <code>design-system-zinga</code>, no GitHub: <code>tokens.css</code> (cores nos temas azul, rosa e claro, tipografia, espaços), <code>bundle.css</code> (cards, ícones e marcadores), <code>templates/</code> (cada modelo com o guia de uso ao lado), <code>logos/</code>, <code>capas/</code> e a fonte <b>Switzer</b> em <code>fonts/</code>. Este manual foi montado com ele.</p>
+          <p><b>Dois lugares, a mesma marca.</b> No app, ele aparece como <b>Zinga Cowork</b> no menu Sistema de design (print 26). No Claude Code, o Claude lê direto do repositório. Quando a marca mudar, atualize os dois.</p>
+        </div>
+        <figure class="shot full" style="margin:0">
+          <div class="frame"><img src="img/26-sistema-de-design-menu.jpg" alt="Menu sistema de design com Zinga Cowork" loading="lazy"></div>
+          <figcaption><p class="overline">Print 26 · + → Sistema de design</p><ol class="explain">
+            <li><span><b>Zinga Cowork:</b> marque antes de pedir apresentação, post ou página.</span></li>
+            <li><span><b>Gerenciar sistemas de design:</b> abre a lista para editar.</span></li>
+            <li><span><b>Novo design system:</b> cria um, por exemplo para um cliente.</span></li>
+          </ol></figcaption>
+        </figure>
+      </div>
+      <p class="overline" style="margin-top:8px">Como criar um design system (por exemplo, de um cliente)</p>
+      <div class="steps">
+        <div class="zg-card zg-card--branco"><div class="zg-marker">1.</div><h4 class="h3" style="margin-bottom:6px">Juntar material</h4><p class="muted">Logo em vetor, arquivos da fonte, manual da marca, posts e apresentações aprovados, o site. Exemplo real ensina mais que paleta solta.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">2.</div><h4 class="h3" style="margin-bottom:6px">Pedir ao Claude</h4><p class="muted">+ → Sistema de design → Novo design system, ou numa conversa: “crie o design system da [marca] com estes arquivos”.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">3.</div><h4 class="h3" style="margin-bottom:6px">Conferir</h4><p class="muted">Cores com o hex exato do manual, fonte certa com todos os pesos, logo oficial. Corrija pedindo na conversa.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">4.</div><h4 class="h3" style="margin-bottom:6px">Testar</h4><p class="muted">Peça três coisas de verdade: um post, uma capa de apresentação, uma página. Se alguma sair fora da marca, ajuste.</p></div>
+        <div class="zg-card zg-card--branco"><div class="zg-marker">5.</div><h4 class="h3" style="margin-bottom:6px">Publicar e manter</h4><p class="muted">Deixe disponível para a equipe e atualize sempre que a marca mudar.</p></div>
+      </div>
+      <div class="cols">
+        <div class="how"><p class="overline">Três caminhos para criar</p><ul>
+          <li><b>Pela conversa:</b> com arquivos enviados, Figma, apresentações, logos e fontes. Melhor para marca de cliente.</li>
+          <li><b>Pelo Claude Code:</b> o comando <code>/design-sync</code> lê cores e componentes direto de um repositório. Melhor quando a marca já existe em código, como o design-system-zinga.</li>
+          <li><b>Trazendo do claude.ai/design:</b> a versão separada do Claude Design fecha em <b>14 de dezembro de 2026</b>. Se houver design system lá, mova antes: aba Design → “Move team design systems”.</li>
+        </ul></div>
+        <div class="how"><p class="overline">Cuidados</p><ul>
+          <li>Fonte é licença: use só fonte que o cliente ou a Zinga podem usar. A Switzer tem licença livre para uso comercial, mas o arquivo não pode ser redistribuído.</li>
+          <li>O resultado é tão bom quanto o material: manual incompleto gera design system incompleto.</li>
+          <li>Gerencie em Configurações → Capacidades → Design systems (ou Configurações → Design systems).</li>
+        </ul></div>
+      </div>
     </article>
 
     <article class="topic">
@@ -990,7 +1129,7 @@ tbody tr:last-child td{border-bottom:0}
 <section class="sec" id="p4" data-theme="azul">
   <div class="bloom" style="right:-200px;top:-160px"></div>
   <div class="wrap">
-    <div class="part-head"><span class="num">4.</span><p class="overline">Parte 4</p><h2 class="h1">Trabalho <span class="acc">em paralelo.</span></h2><p class="lead">Recursos do vídeo “Novo Claude: projetos, threads e sessões aninhadas na prática”, de Eli Rigobeli. O selo com horário leva ao trecho.</p></div>
+    <div class="part-head"><span class="num">4.</span><p class="overline">Parte 4</p><h2 class="h1">Trabalho <span class="acc">em paralelo.</span></h2><p class="lead">Várias frentes andando ao mesmo tempo, sem uma atrapalhar a outra e sem você perder o fio de nenhuma.</p></div>
 
     <article class="topic">
       <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-social"/></svg></div><div><p class="overline">4.1 · Menu da conversa</p><h3 class="h2">Conversa lateral, tarefas em segundo plano e plano</h3></div></header>
@@ -1000,7 +1139,7 @@ tbody tr:last-child td{border-bottom:0}
           <p class="overline">Print 24 · três pontinhos no topo da conversa</p>
           <ol class="explain">
             <li><span><b>Artefatos:</b> abre ao lado o que o Claude criou (página, apresentação, documento).</span></li>
-            <li><span><b>Conversa lateral</b> (<kbd>Ctrl</kbd> + <kbd>;</kbd>): uma cópia da conversa para perguntar algo sem atrapalhar o trabalho principal. O que você pergunta ali não entra na conversa original. <a class="chip" href="https://www.youtube.com/watch?v=gNC3Tyhr0P8&amp;t=948s">▶ 15:48</a></span></li>
+            <li><span><b>Conversa lateral</b> (<kbd>Ctrl</kbd> + <kbd>;</kbd>): uma cópia da conversa para perguntar algo sem atrapalhar o trabalho principal. O que você pergunta ali não entra na conversa original.</span></li>
             <li><span><b>Tarefas em segundo plano:</b> mostra os subagentes, ajudantes que o Claude cria para fazer partes do trabalho ao mesmo tempo, e o que cada um está fazendo.</span></li>
             <li><span><b>Plano:</b> mostra o passo a passo que o Claude montou e o que já foi feito.</span></li>
           </ol>
@@ -1009,10 +1148,10 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <div class="grid2">
-      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-paralelo"/></svg></div><p class="overline" style="margin-bottom:8px">4.2 · Sessões aninhadas <a class="chip" href="https://www.youtube.com/watch?v=gNC3Tyhr0P8&amp;t=290s">▶ 4:50</a></p><p>Você pede várias tarefas de uma vez e o Claude abre uma conversa para cada uma, embaixo da principal. Cada uma faz sua parte sem lotar a memória da principal, e você pode entrar em qualquer uma para corrigir o rumo. Está sendo liberado aos poucos.</p></div>
-      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-coroa"/></svg></div><p class="overline" style="margin-bottom:8px">4.3 · Sessão mestre <a class="chip" href="https://www.youtube.com/watch?v=gNC3Tyhr0P8&amp;t=464s">▶ 7:44</a></p><p>Uma conversa fixada que olha as outras e avisa o que está esperando decisão sua: “Você é minha sessão mestre. Quais conversas estão esperando uma decisão minha?”. Enxerga as 20 mais recentes, e não as da nuvem.</p></div>
-      <div class="zg-card zg-card--degrade card-ink"><div class="zg-tile zg-tile--azul-rosa" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-estrategia"/></svg></div><p class="overline" style="margin-bottom:8px;color:#fff">4.4 · Projetos com threads <a class="chip" href="https://www.youtube.com/watch?v=gNC3Tyhr0P8&amp;t=509s" style="border-color:#ffffff59">▶ 8:29</a></p><p style="color:#ffffffd9">No modo Code, um projeto vira uma conversa contínua que abre uma thread para cada frente: site, conteúdo, lançamento. As threads trocam informação entre si e continuam na nuvem com o notebook fechado, desde que o projeto esteja no GitHub (parte 5). Em beta.</p></div>
-      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-dividida"/></svg></div><p class="overline" style="margin-bottom:8px">4.5 · Tela dividida e mods <a class="chip" href="https://www.youtube.com/watch?v=gNC3Tyhr0P8&amp;t=1270s">▶ 21:10</a></p><p>Arraste conversas para os lados para ver várias frentes ao mesmo tempo. Mods mudam a aparência do Claude Code, como um painel de progresso. Mod é código que roda no computador: nada de instalar mod baixado da internet sem revisão.</p></div>
+      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-paralelo"/></svg></div><p class="overline" style="margin-bottom:8px">4.2 · Sessões aninhadas</p><p>Você pede várias tarefas de uma vez e o Claude abre uma conversa para cada uma, embaixo da principal. Cada uma faz sua parte sem lotar a memória da principal, e você pode entrar em qualquer uma para corrigir o rumo. Está sendo liberado aos poucos.</p></div>
+      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-coroa"/></svg></div><p class="overline" style="margin-bottom:8px">4.3 · Sessão mestre</p><p>Uma conversa fixada que olha as outras e avisa o que está esperando decisão sua: “Você é minha sessão mestre. Quais conversas estão esperando uma decisão minha?”. Enxerga as 20 mais recentes, e não as da nuvem.</p></div>
+      <div class="zg-card zg-card--degrade card-ink"><div class="zg-tile zg-tile--azul-rosa" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-estrategia"/></svg></div><p class="overline" style="margin-bottom:8px;color:#fff">4.4 · Projetos com threads</p><p style="color:#ffffffd9">No modo Code, um projeto vira uma conversa contínua que abre uma thread para cada frente: site, conteúdo, lançamento. As threads trocam informação entre si e continuam na nuvem com o notebook fechado, desde que o projeto esteja no GitHub (parte 5). Em beta.</p></div>
+      <div class="zg-card zg-card--azul card-ink"><div class="zg-tile" style="--s:48px"><svg viewBox="0 0 24 24"><use href="#g-dividida"/></svg></div><p class="overline" style="margin-bottom:8px">4.5 · Tela dividida e mods</p><p>Arraste conversas para os lados para ver várias frentes ao mesmo tempo. Mods mudam a aparência do Claude Code, como um painel de progresso. Mod é código que roda no computador: nada de instalar mod baixado da internet sem revisão.</p></div>
     </div>
   </div>
 </section>
@@ -1037,10 +1176,65 @@ tbody tr:last-child td{border-bottom:0}
         </tbody>
       </table></div>
       <p class="tip"><b>Desligue a tradução automática</b> do navegador no GitHub (ícone de tradução na barra de endereço → mostrar original). Os termos traduzidos confundem e não batem com o que o Claude escreve.</p>
+      <p class="tip"><b>Git e GitHub não são a mesma coisa.</b> Git é o sistema que guarda as versões, e funciona até sem internet. GitHub é o site onde a Zinga guarda os projetos com Git, e que acrescenta o que é de equipe: acesso por pessoa, pull request, comentários e revisão.</p>
     </article>
 
+    <article class="topic" id="commit">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-documento"/></svg></div><div><p class="overline">5.2 · Commit</p><h3 class="h2">Commit: uma versão salva, com bilhete</h3></div></header>
+      <div class="prose"><p><b>Commit é uma foto do projeto inteiro num momento</b>, guardada com um bilhete que explica o que mudou. Cada commit leva o nome de quem fez, a data e um código único de sete letras e números (por exemplo <code>50addf0</code>). Os commits formam uma fila: cada um sabe qual veio antes, e é essa fila que vira o histórico do projeto.</p></div>
+      <div class="cols">
+        <div class="how"><p class="overline">Pra que serve</p><ul><li><b>Voltar atrás:</b> qualquer versão antiga pode ser recuperada, de um arquivo ou do projeto todo.</li><li><b>Saber quem mudou o quê e por quê:</b> o bilhete responde, meses depois, a pergunta “quem trocou isso?”.</li><li><b>Comparar:</b> o GitHub mostra em verde o que entrou e em vermelho o que saiu (ilustração em 5.6).</li></ul></div>
+        <div class="how"><p class="overline">Como funciona</p><ol><li>Você (ou o Claude) altera arquivos normalmente.</li><li>Escolhe quais alterações entram na versão.</li><li>O commit salva a versão <b>no computador onde o trabalho está</b>. Ninguém mais vê ainda.</li><li>O <b>push</b> envia os commits para o GitHub, e aí a equipe passa a ver.</li></ol></div>
+      </div>
+      <div class="ilu"><span class="ilu-tag">Exemplo real · histórico do zingamotion</span><div class="mock"><pre class="files"><span class="ok">50addf0</span>  Treinamento v3: guia em cinco partes com prints reais explicados
+<span class="ok">a4b45b2</span>  Anota na pauta explicação por print e telas ilustrativas
+<span class="ok">6edae44</span>  Adiciona print do menu de conversa lateral
+<span class="m"># o mais novo fica em cima; cada linha é uma versão que dá para abrir</span></pre></div></div>
+      <p class="note"><b>Commit não é backup automático.</b> Só vira versão o que foi “commitado”. E só fica seguro no GitHub depois do push: se o computador quebrar antes, os commits locais vão junto.</p>
+      <p class="tip"><b>Peça ao Claude:</b> “faça commit com uma descrição clara do que mudou”. Um bom bilhete começa com o verbo e diz o que e por quê: “Troca a foto da equipe pela versão aprovada pelo Maurício”, e não “ajustes” ou “final2”.</p>
+    </article>
+
+    <article class="topic" id="branch">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-branch"/></svg></div><div><p class="overline">5.3 · Branch</p><h3 class="h2">Branch: uma linha de trabalho paralela</h3></div></header>
+      <div class="prose"><p><b>Branch é uma linha de commits que sai de um ponto e segue separada.</b> A linha oficial se chama <code>main</code>. Quando você cria uma branch, ela começa idêntica ao ponto de onde saiu, e tudo que for feito nela fica só nela, até alguém decidir juntar. É como duplicar a prancheta no Illustrator para testar uma ideia: a arte aprovada continua intacta do lado.</p></div>
+      <div class="cols">
+        <div class="how"><p class="overline">Pra que serve</p><ul><li><b>Testar sem risco:</b> se a ideia não der certo, apaga a branch e a main nem percebe.</li><li><b>Trabalhar em paralelo:</b> o site, o motion e um ajuste urgente andam ao mesmo tempo, cada um na sua branch, sem um atropelar o outro.</li><li><b>Revisar antes de publicar:</b> no site da Zinga, a main é o que está no ar. Toda mudança passa por uma branch primeiro.</li></ul></div>
+        <div class="how"><p class="overline">Como funciona</p><ol><li>Cria a branch a partir de um ponto, quase sempre a main.</li><li>Os commits novos vão só para ela.</li><li>Quando está pronta, ela volta para a main por um pull request (5.4).</li><li>Depois de juntada, a branch é apagada para não poluir a lista. O histórico continua na main.</li></ol></div>
+      </div>
+      <div class="duo">
+        <div class="ilu"><span class="ilu-tag">Ilustração · tela “Escolher branch base”</span><div class="mock">
+          <div class="row"><span class="k">main</span><span>(Padrão) ✓ · a versão oficial</span></div>
+          <div class="row"><span class="k">ccr-b451…</span><span>trabalho de uma sessão anterior, ainda não juntado</span></div>
+          <div class="row"><span class="k">claude/…</span><span>outra tarefa em andamento</span></div>
+        </div></div>
+        <div class="prose">
+          <p><b>A tela que aparece ao abrir uma sessão na nuvem.</b> Ela pergunta de qual versão o Claude começa. Com <b>main</b>, ele parte do oficial. Com outra branch, ele parte daquele trabalho em andamento, com tudo que tem nela. Seja qual for a escolha, o Claude cria uma branch nova para a sessão (nomes como <code>ccr-7b588990-…</code> ou <code>claude/assunto</code>), e a branch base não é alterada.</p>
+          <p><b>Regra:</b> trabalho novo, deixe main. Escolha outra só para continuar aquela tarefa. Começar de uma branch sem relação leva junto os commits dela, e eles vão parar no pull request da tarefa nova.</p>
+        </div>
+      </div>
+      <p class="note"><b>Branch esquecida é bagunça.</b> Se uma tarefa foi abandonada, apague a branch em github.com/ZingaDigital/[repositório]/branches (ícone de lixeira). Por algum tempo dá para restaurar na mesma tela.</p>
+      <p class="tip"><b>Peça ao Claude:</b> “crie uma branch chamada [assunto] para esta tarefa” ou “em que branch estamos e o que tem nela que não está na main?”.</p>
+    </article>
+
+    <article class="topic" id="pull-request">
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></div><div><p class="overline">5.4 · Pull request</p><h3 class="h2">Pull request: o pedido de aprovação</h3></div></header>
+      <div class="prose"><p><b>Pull request (PR) é um pedido formal para juntar uma branch em outra</b>, quase sempre na main. Ele mostra exatamente o que vai mudar, arquivo por arquivo e linha por linha, e abre um espaço de conversa sobre aquilo. Nada entra na versão oficial sem passar por ele. É o “manda pra aprovação” da agência, só que com o antes e depois lado a lado e registrado para sempre.</p></div>
+      <div class="cols">
+        <div class="how"><p class="overline">Pra que serve</p><ul><li><b>Revisão antes de virar oficial:</b> alguém olha, comenta e aprova. No site, é o que impede um erro de ir ao ar.</li><li><b>Registro da decisão:</b> o PR guarda o porquê da mudança, quem aprovou e os comentários.</li><li><b>Checagens automáticas:</b> o GitHub pode rodar testes e, no site, gerar uma prévia do Cloudflare antes do merge.</li></ul></div>
+        <div class="how"><p class="overline">Como funciona</p><ol><li><b>Abrir:</b> escolhe a branch de destino (base, normalmente main) e a de origem, com título e descrição.</li><li><b>Revisar:</b> na aba <b>Files changed</b>, o revisor vê o verde e o vermelho e comenta em linhas específicas.</li><li><b>Ajustar:</b> novos commits na mesma branch atualizam o PR sozinhos. Não precisa abrir outro.</li><li><b>Merge:</b> o botão verde <b>Merge pull request</b> junta tudo na main. No site da Zinga, isso publica.</li><li><b>Limpar:</b> o GitHub oferece apagar a branch. Pode apagar.</li></ol></div>
+      </div>
+      <div class="ilu"><span class="ilu-tag">Ilustração · um pull request no GitHub</span><div class="mock">
+          <div class="row"><span class="k">Título</span><span>Troca a foto da equipe pela versão aprovada</span></div>
+          <div class="row"><span class="k">Direção</span><span><b>main</b> ← foto-equipe · 2 commits · 3 arquivos</span></div>
+          <div class="row"><span class="k">Abas</span><span>Conversation · Commits · Files changed</span></div>
+          <div class="row"><span class="k">Situação</span><span>Open (verde) → Merged (roxo) ou Closed (vermelho, recusado)</span></div>
+          <span class="btn">Merge pull request</span>
+        </div></div>
+      <p class="note"><b>Conflito</b> é quando duas branches mudaram a mesma linha do mesmo arquivo e o GitHub não sabe qual vale. Ele avisa no PR e não deixa fazer o merge. Não é erro grave: peça “resolva o conflito deste pull request mantendo [o que deve ficar]”.</p>
+      <p class="tip"><b>Peça ao Claude:</b> “abra um pull request explicando a alteração em português simples” e, depois da revisão, “resolva os comentários do pull request”.</p>
+    </article>
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-paralelo"/></svg></div><div><p class="overline">5.2 · O caminho de uma alteração</p><h3 class="h2">Do arquivo até a versão oficial</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-paralelo"/></svg></div><div><p class="overline">5.5 · O caminho de uma alteração</p><h3 class="h2">Do arquivo até a versão oficial</h3></div></header>
       <div class="ilu"><span class="ilu-tag">Ilustração</span>
         <svg class="branchsvg" viewBox="0 0 960 230" role="img" aria-label="Linha principal main com uma branch saindo, recebendo commits e voltando por pull request">
           <line x1="40" y1="70" x2="920" y2="70" stroke="var(--brand-navy)" stroke-width="4" stroke-linecap="round"/>
@@ -1069,7 +1263,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-pasta"/></svg></div><div><p class="overline">5.3 · As telas do GitHub</p><h3 class="h2">Onde cada coisa fica</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-pasta"/></svg></div><div><p class="overline">5.6 · As telas do GitHub</p><h3 class="h2">Onde cada coisa fica</h3></div></header>
       <figure class="shot">
         <div class="frame"><img src="img/14b-github-repositorios.jpg" alt="Lista de repositórios da conta ZingaDigital no GitHub" loading="lazy"></div>
         <figcaption>
@@ -1112,7 +1306,7 @@ tbody tr:last-child td{border-bottom:0}
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">5.4 · Regras da casa</p><h3 class="h2">O que nunca fazer</h3></div></header>
+      <header><div class="zg-tile zg-tile--branco-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">5.7 · Regras da casa</p><h3 class="h2">O que nunca fazer</h3></div></header>
       <dl class="terms">
         <div class="term"><dt>senha e token</dt><dd>Nunca vão para o GitHub, nem em repositório privado. Se subiu por engano, troque a senha na hora: apagar o arquivo não apaga o histórico.</dd></div>
         <div class="term"><dt>arquivo grande</dt><dd>O GitHub bloqueia arquivos acima de 100 MB. Vídeo bruto e PSD pesado ficam no Drive, com o link no AGENTS.md.</dd></div>
@@ -1131,12 +1325,12 @@ tbody tr:last-child td{border-bottom:0}
   <div class="bloom" style="left:-200px;top:-160px"></div>
   <div class="bloom" style="right:-220px;bottom:-200px"></div>
   <div class="wrap">
-    <div class="part-head"><span class="num">6.</span><p class="overline">Parte 6 · Modo Pro</p><h2 class="h1">Do repositório <span class="acc">ao site no ar.</span></h2><p class="lead">A parte 5 explicou o GitHub. Esta mostra o fluxo completo de quem publica: o Claude trabalha no repositório, o GitHub guarda e revisa, o Netlify publica. O exemplo é o novo site da Zinga, o repositório zinga-site.</p></div>
+    <div class="part-head"><span class="num">6.</span><p class="overline">Parte 6 · Modo Pro</p><h2 class="h1">Do repositório <span class="acc">ao site no ar.</span></h2><p class="lead">A parte 5 explicou o GitHub. Esta mostra o fluxo completo de quem publica: o Claude trabalha no repositório, o GitHub guarda e revisa, o Cloudflare publica. O exemplo é o novo site da Zinga, o repositório zinga-site.</p></div>
 
     <article class="topic">
       <header><div class="zg-tile zg-tile--azul-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-globo"/></svg></div><div><p class="overline">6.1 · O mapa do fluxo</p><h3 class="h2">Quatro lugares, um caminho só</h3></div></header>
       <div class="ilu"><span class="ilu-tag">Ilustração</span>
-        <svg class="branchsvg" viewBox="0 0 960 250" role="img" aria-label="Fluxo: Claude Code cria branch, GitHub recebe o push e o pull request, Netlify gera prévia, merge publica em zinga.digital">
+        <svg class="branchsvg" viewBox="0 0 960 250" role="img" aria-label="Fluxo: Claude Code trabalha numa branch, GitHub guarda, Cloudflare gera prévia, merge no main publica em www.zinga.digital">
           <g font-family="Switzer, system-ui, sans-serif">
             <rect x="10" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#f50953" stroke-width="2"/>
             <text x="30" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">1 · CLAUDE CODE</text>
@@ -1144,10 +1338,10 @@ tbody tr:last-child td{border-bottom:0}
             <text x="30" y="128" fill="#fff" font-size="16" font-weight="600">branch na nuvem</text>
             <rect x="255" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#ffffff40" stroke-width="2"/>
             <text x="275" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">2 · GITHUB</text>
-            <text x="275" y="106" fill="#fff" font-size="16" font-weight="600">Push + pull</text>
-            <text x="275" y="128" fill="#fff" font-size="16" font-weight="600">request</text>
+            <text x="275" y="106" fill="#fff" font-size="16" font-weight="600">Recebe o push</text>
+            <text x="275" y="128" fill="#fff" font-size="16" font-weight="600">e guarda a versão</text>
             <rect x="500" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#ffffff40" stroke-width="2"/>
-            <text x="520" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">3 · NETLIFY</text>
+            <text x="520" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">3 · CLOUDFLARE</text>
             <text x="520" y="106" fill="#fff" font-size="16" font-weight="600">Prévia com link</text>
             <text x="520" y="128" fill="#fff" font-size="16" font-weight="600">para revisar</text>
             <rect x="745" y="40" width="205" height="120" rx="18" fill="#f50953"/>
@@ -1161,7 +1355,7 @@ tbody tr:last-child td{border-bottom:0}
           </g>
         </svg>
       </div>
-      <p>O ponto central: <b>ninguém edita o site no ar.</b> Toda mudança nasce numa branch, ganha uma prévia com link próprio, é aprovada e só então vai para o endereço oficial. Se algo sair errado, volta-se para a versão anterior em um clique.</p>
+      <p>O ponto central: <b>ninguém edita o site no ar.</b> Toda mudança nasce numa branch, ganha uma prévia com link próprio, é aprovada e só então vai para o endereço oficial. Se algo sair errado, a versão anterior volta em um clique. Desde 19/11/2026 quem publica o site é o <b>Cloudflare Pages</b>. O Netlify, usado no começo do projeto, ficou parado como reserva.</p>
     </article>
 
     <article class="topic">
@@ -1169,25 +1363,30 @@ tbody tr:last-child td{border-bottom:0}
       <div class="duo">
         <div class="tree"><pre>zinga-site/
 ├── <span class="k">CLAUDE.md</span>          <span class="c"># o briefing do projeto</span>
+├── <span class="k">PASSAGEM.md</span>        <span class="c"># o diário: o que foi feito e o que falta</span>
 ├── README.md          <span class="c"># como rodar e onde fica cada coisa</span>
-├── <span class="k">netlify.toml</span>       <span class="c"># receita de publicação</span>
 ├── astro.config.mjs   <span class="c"># endereço www.zinga.digital, sitemap</span>
 ├── package.json       <span class="c"># comandos dev, build e preview</span>
 ├── .nvmrc             <span class="c"># versão do Node: 24</span>
-├── .gitignore         <span class="c"># node_modules, dist, .env fora</span>
 ├── referencia/        <span class="c"># protótipo aprovado, não vai pro ar</span>
-├── public/            <span class="c"># vídeos, imagens de compartilhamento</span>
+├── <span class="k">functions/</span>         <span class="c"># o que roda no Cloudflare</span>
+│   ├── api/contato.js <span class="c"># formulário → e-mail pelo Resend</span>
+│   ├── api/auth.js    <span class="c"># login do painel /admin</span>
+│   └── _middleware.js <span class="c"># o endereço /trescê com acento</span>
+├── public/
+│   ├── _headers       <span class="c"># cache e regras de cada arquivo</span>
+│   └── _routes.json   <span class="c"># onde as funções rodam</span>
 └── src/
     ├── pages/         <span class="c"># uma página por arquivo</span>
-    ├── components/    <span class="c"># Nav, Footer, Logo, CasePage</span>
-    ├── data/          <span class="c"># textos e listas editáveis</span>
+    ├── components/    <span class="c"># Nav, Footer, WhatsApp, CasePage</span>
+    ├── data/          <span class="c"># telefone, links, listas</span>
     ├── styles/        <span class="c"># o visual portado do protótipo</span>
-    └── assets/        <span class="c"># fotos reais, otimizadas no build</span></pre></div>
+    └── assets/        <span class="c"># fotos reais e textos dos cases</span></pre></div>
         <div class="prose">
-          <p><b>CLAUDE.md é o chefe do projeto.</b> Diz que o protótipo em <code>referencia/</code> é a fonte da verdade, que só existem dois hex (#002140 e #F50953), quais endereços do Wix não podem mudar por causa do SEO e a ordem de trabalho. Toda sessão do Claude lê isso antes de mexer em qualquer arquivo.</p>
-          <p><b>netlify.toml é a receita.</b> Diz ao Netlify para rodar <code>npm run build</code> com Node 24 e publicar a pasta <code>dist</code>. Ninguém precisa configurar isso no painel.</p>
-          <p><b>src/data/ é onde o não programador mexe.</b> E-mail, telefone, lista de trabalhos e logos de clientes ficam em arquivos de texto. Trocar um case de lugar é editar uma lista.</p>
-          <p><b>O histórico conta a obra.</b> Os commits do site mostram a construção por etapas: “Etapa 1: projeto Astro com a home igual ao protótipo”, “Case Chá Prenda, modelo de case único”, “Castaldello entra nos trabalhos em destaque”. É o diário de bordo que a parte 5 prometeu.</p>
+          <p><b>CLAUDE.md é o chefe do projeto.</b> Diz que o protótipo em <code>referencia/</code> é a fonte da verdade, que só existem dois hex (#002140 e #F50953), quais endereços antigos não podem mudar por causa do SEO e a ordem de trabalho. Toda sessão do Claude lê isso antes de mexer em qualquer arquivo.</p>
+          <p><b>PASSAGEM.md é a memória entre sessões.</b> Cada sessão anota o que publicou, em qual commit, o que ficou pendente e por quê. A próxima sessão lê e continua de onde a outra parou. É o que permite trocar de conversa sem perder o fio.</p>
+          <p><b>functions/ é a parte que não é página.</b> O site é estático, mas três coisas rodam no Cloudflare: o formulário, que manda o e-mail pelo Resend para Maurício, Vinícius e Diego; o login do painel; e o endereço com acento da Trescê.</p>
+          <p><b>A receita de publicação fica no painel do Cloudflare:</b> rodar <code>npm run build</code> e publicar a pasta <code>dist</code>, com Node 24.</p>
         </div>
       </div>
     </article>
@@ -1204,9 +1403,9 @@ tbody tr:last-child td{border-bottom:0}
         </ol></div>
         <div class="how"><p class="overline">O que o Claude pode e não pode</p><ul>
           <li>Pode ler o repositório, criar branch, fazer commit, push e abrir pull request.</li>
-          <li>Cada sessão trabalha numa branch própria, com nome automático (como as “ccr-…” que aparecem no print 15).</li>
-          <li>Não aprova nem faz merge do próprio trabalho. Quem aprova é gente.</li>
-          <li>Não enxerga senha de serviço nenhum. Chave de API entra pelo cofre do ambiente, nunca colada no chat.</li>
+          <li>Cada sessão trabalha numa branch própria. No site, as sessões continuam a mesma branch de trabalho, anotada no PASSAGEM.md.</li>
+          <li>Só publica (merge no main) quando quem aprova manda. No site, a senha é o Vinícius dizer “pode publicar”.</li>
+          <li>Não enxerga senha de serviço nenhum. Chave de API entra pelo cofre do ambiente ou do Cloudflare, nunca colada no chat.</li>
         </ul></div>
       </div>
     </article>
@@ -1214,83 +1413,118 @@ tbody tr:last-child td{border-bottom:0}
     <article class="topic">
       <header><div class="zg-tile zg-tile--azul-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-branch"/></svg></div><div><p class="overline">6.4 · Uma alteração real, do pedido ao ar</p><h3 class="h2">Exemplo: trocar o telefone no site</h3></div></header>
       <div class="steps">
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">1.</div><h4 class="h3">Pedir</h4><p class="muted">Ambiente Zinga Digital, repo zinga-site, branch main. “Troque o telefone fixo do site para (54) 0000-0000.”</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">2.</div><h4 class="h3">Claude faz</h4><p class="muted">Acha o número em <code>src/data/site.ts</code>, cria a branch, edita, roda o build para conferir e faz commit.</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">3.</div><h4 class="h3">Pull request</h4><p class="muted">Push e PR com a explicação em português. O Netlify comenta no PR com o link da prévia.</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">4.</div><h4 class="h3">Revisar</h4><p class="muted">Abrir a prévia no celular e no computador. Pediu ajuste? Responda na mesma conversa e vira novo commit.</p></div>
-        <div class="zg-card zg-card--degrade card-ink"><div class="zg-marker zg-marker--branco">5.</div><h4 class="h3">Merge</h4><p style="color:#ffffffd9">Aprovou, clica em “Merge”. O Netlify publica no endereço oficial em poucos minutos.</p></div>
+        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">1.</div><h4 class="h3">Pedir</h4><p class="muted">Ambiente Zinga Digital, repo zinga-site, branch de trabalho. “Troque o telefone fixo do site para (54) 0000-0000.”</p></div>
+        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">2.</div><h4 class="h3">Claude faz</h4><p class="muted">Acha o número em <code>src/data/site.ts</code>, edita, roda o build para conferir, faz commit e push.</p></div>
+        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">3.</div><h4 class="h3">Prévia</h4><p class="muted">O Cloudflare publica a branch num link próprio em um ou dois minutos. Se houver pull request, ele comenta o link no PR.</p></div>
+        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">4.</div><h4 class="h3">Revisar</h4><p class="muted">Abrir a prévia no celular e no computador. Pediu ajuste? Responda na mesma conversa e vira novo commit, com nova prévia.</p></div>
+        <div class="zg-card zg-card--degrade card-ink"><div class="zg-marker zg-marker--branco">5.</div><h4 class="h3">Publicar</h4><p style="color:#ffffffd9">“Pode publicar.” A branch entra no main e o Cloudflare põe em www.zinga.digital em poucos minutos.</p></div>
       </div>
-      <div class="ilu"><span class="ilu-tag">Ilustração · como o pull request aparece</span>
+      <div class="ilu"><span class="ilu-tag">Ilustração · a prévia de uma branch</span>
         <div class="mock">
-          <div class="row"><span class="k">Título</span><span>Atualiza telefone fixo no site</span></div>
-          <div class="row"><span class="k">De → para</span><span>claude/telefone-novo → main</span></div>
-          <div class="row"><span class="k">Arquivos</span><span>1 alterado · src/data/site.ts</span></div>
-          <div class="row"><span class="k">Netlify</span><span><span style="color:#7bd88f">✓ Deploy Preview ready</span> · deploy-preview-12--zinga-site.netlify.app</span></div>
-          <div class="row"><span class="k">Revisão</span><span>Aguardando aprovação do Vinícius</span></div>
-          <span class="btn">Merge pull request</span>
+          <div class="row"><span class="k">Projeto</span><span>zinga-site · Cloudflare Pages</span></div>
+          <div class="row"><span class="k">Branch</span><span>claude/telefone-novo · 1 commit</span></div>
+          <div class="row"><span class="k">Status</span><span><span style="color:#7bd88f">✓ Sucesso</span> · build em 1 min 40 s</span></div>
+          <div class="row"><span class="k">Prévia</span><span>claude-telefone-novo.zinga-site.pages.dev</span></div>
+          <div class="row"><span class="k">Revisão</span><span>Aguardando o “pode publicar” do Vinícius</span></div>
         </div>
       </div>
+      <p class="tip"><b>Endereço da prévia:</b> é o nome da branch, trocando barra por hífen, seguido de <code>.zinga-site.pages.dev</code>. O Cloudflare corta o nome em 28 letras: a branch <code>claude/gifted-heisenberg-qy6zse</code> virou <code>claude-gifted-heisenberg-qy6.zinga-site.pages.dev</code>. Cada publicação também ganha um link fixo próprio, que não muda.</p>
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-crescimento"/></svg></div><div><p class="overline">6.5 · Netlify</p><h3 class="h2">O lugar onde o site mora</h3></div></header>
+      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-crescimento"/></svg></div><div><p class="overline">6.5 · Cloudflare Pages</p><h3 class="h2">O lugar onde o site mora</h3></div></header>
       <div class="cols">
-        <div class="how"><p class="overline">Conectar uma vez</p><ol>
-          <li>app.netlify.com → Add new project → Import an existing project → GitHub.</li>
-          <li>Autorizar o Netlify no GitHub e escolher o repositório zinga-site.</li>
-          <li>Conferir que a branch de produção é <code>main</code>. Build e pasta de publicação vêm do netlify.toml.</li>
-          <li>Deploy. O site ganha um endereço provisório <code>algo.netlify.app</code> para testes.</li>
+        <div class="how"><p class="overline">Como foi conectado (uma vez só)</p><ol>
+          <li>dash.cloudflare.com → Workers e Pages → Criar → Pages → Conectar ao Git.</li>
+          <li>Autorizar o Cloudflare no GitHub só no repositório zinga-site.</li>
+          <li>Build <code>npm run build</code>, pasta de saída <code>dist</code>, branch de produção <code>main</code>.</li>
+          <li>Em Configurações → Variáveis e segredos: <code>NODE_VERSION=24</code>, a chave do Resend, as duas do login do GitHub e o endereço do painel. As chaves ficam como <b>segredo</b>: ninguém lê depois de salvas.</li>
+          <li>Primeira publicação no endereço provisório <code>zinga-site.pages.dev</code>, para testar antes do domínio.</li>
         </ol></div>
         <div class="how"><p class="overline">O que ele faz sozinho</p><ul>
-          <li><b>Deploy de produção</b> a cada merge no main.</li>
-          <li><b>Deploy Preview</b> a cada pull request, com link próprio.</li>
+          <li><b>Publicação oficial</b> a cada mudança no main.</li>
+          <li><b>Prévia</b> a cada push em qualquer outra branch, com link próprio.</li>
           <li><b>HTTPS</b> automático e gratuito.</li>
-          <li><b>Formulários</b> (Netlify Forms) que mandam e-mail para Maurício, Vinícius e Diego, como pede o briefing.</li>
-          <li><b>Histórico de deploys</b>: qualquer versão antiga volta ao ar com “Publish deploy”.</li>
+          <li><b>Funções:</b> o formulário (e-mail pelo Resend) e o login do painel rodam nele.</li>
+          <li><b>Histórico</b> de todas as publicações: qualquer versão antiga volta ao ar.</li>
         </ul></div>
       </div>
-      <div class="ilu"><span class="ilu-tag">Ilustração · lista de deploys</span>
+      <div class="gbox"><table class="gloss">
+        <thead><tr><th>Por que saiu do Netlify</th><th>Netlify grátis</th><th>Cloudflare Pages grátis</th></tr></thead>
+        <tbody>
+          <tr><td>Selo no site</td><td>“Powered by Netlify”</td><td>Sem selo</td></tr>
+          <tr><td>Publicações</td><td>Cada uma gasta 15 de 300 créditos por mês (cerca de 20)</td><td>500 por mês, somando prévias e oficiais</td></tr>
+          <tr><td>Formulário e login</td><td>Netlify Forms e o login deles</td><td>Funções próprias: 100 mil acessos por dia</td></tr>
+          <tr><td>Visitas</td><td>Contam nos créditos</td><td>Não são cobradas</td></tr>
+        </tbody>
+      </table></div>
+      <div class="ilu"><span class="ilu-tag">Ilustração · lista de publicações</span>
         <div class="mock">
-          <div class="row"><span class="k"><span style="color:#7bd88f">Published</span></span><span>main@a1b2c3 · Atualiza telefone fixo no site · há 4 min</span></div>
-          <div class="row"><span class="k">Preview</span><span>Deploy Preview #13 · Novo case Twenty Seven · há 1 h</span></div>
-          <div class="row"><span class="k">Anterior</span><span>main@081ca77 · Chá Prenda: motion de lançamento · ontem <span style="color:#f50953">→ Publish deploy</span></span></div>
+          <div class="row"><span class="k"><span style="color:#7bd88f">Produção</span></span><span>main · 042e48c · Clientes: 10 logos novos · há 3 dias</span></div>
+          <div class="row"><span class="k">Prévia</span><span>claude/gifted-heisenberg · Sites como quinta frente · há 5 dias</span></div>
+          <div class="row"><span class="k">Anterior</span><span>main · b33fded · botão de som no motion · <span style="color:#f50953">⋯ → Reverter para esta implantação</span></span></div>
         </div>
       </div>
+      <p class="tip"><b>O painel /admin também publica.</b> Editar um case em www.zinga.digital/admin e clicar em Publicar grava um commit no main, e o Cloudflare põe no ar. Cada clique é uma das 500 publicações do mês: junte as alterações e publique de uma vez.</p>
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-globo"/></svg></div><div><p class="overline">6.6 · Domínio</p><h3 class="h2">Trocar zinga.digital do Wix para o Netlify</h3></div></header>
-      <p>É o último passo do projeto, e o único que mexe no site que os clientes veem hoje. Faça num dia calmo, com o novo site já aprovado no endereço provisório.</p>
+      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">6.6 · Prévia com senha</p><h3 class="h2">Mostrar ao cliente sem deixar aberto ao mundo</h3></div></header>
+      <p>Por padrão, todo link de prévia do Cloudflare é público: quem tiver o endereço abre. Dá para fechar, de dois jeitos. O primeiro é o recomendado.</p>
+      <div class="cols">
+        <div class="how"><p class="overline">1 · Cloudflare Access (login por e-mail)</p><ol>
+          <li>Cloudflare → Workers e Pages → zinga-site → Configurações → Geral → <b>Ativar política de acesso</b>.</li>
+          <li>A partir daí, quem abre uma prévia digita o e-mail e recebe um código de acesso. Só entra quem estiver na lista.</li>
+          <li>Na lista: os e-mails @zinga.digital e o e-mail do cliente que vai aprovar. Tirar alguém da lista corta o acesso na hora.</li>
+          <li>Grátis para até 50 pessoas.</li>
+        </ol></div>
+        <div class="how"><p class="overline">2 · Uma senha única para todos</p><ul>
+          <li>Não é botão do painel: é uma função no código do site que pede usuário e senha antes de abrir a página. O site já tem a pasta <code>functions/</code>, então o Claude faz isso em poucos minutos.</li>
+          <li>A senha fica em Variáveis e segredos do Cloudflare, marcada como segredo, nunca no repositório.</li>
+          <li>A função precisa valer só para os endereços de prévia. Se pegar o www.zinga.digital, o site oficial fica trancado, inclusive para o Google.</li>
+          <li>Ponto fraco: a senha circula por WhatsApp, e não dá para saber quem entrou nem tirar uma pessoa só.</li>
+        </ul></div>
+      </div>
+      <p class="tip"><b>O que fica de fora:</b> a política de acesso tranca os links de prévia. O site oficial em www.zinga.digital e o endereço provisório <code>zinga-site.pages.dev</code> continuam públicos, como devem ser. Para site de cliente que ainda não pode aparecer, a mesma ideia vale: Access no endereço inteiro até o lançamento.</p>
+      <div class="tree prompt"><div class="ph"><span class="overline">Prompt · senha única nas prévias</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie uma função em functions/_middleware.js que peça usuário e senha (autenticação básica) só nos endereços de prévia do zinga-site.pages.dev. O www.zinga.digital e o zinga-site.pages.dev continuam abertos. A senha vem da variável PREVIEW_PASSWORD, que eu vou cadastrar como segredo no Cloudflare. Faça numa branch nova e me mande o link da prévia para eu testar.</pre></div>
+    </article>
+
+    <article class="topic">
+      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-globo"/></svg></div><div><p class="overline">6.7 · Domínio</p><h3 class="h2">Como zinga.digital saiu do Wix (feito em 19/11)</h3></div></header>
+      <p>Foi o passo mais delicado do projeto, porque o mesmo domínio carrega o site e o <b>e-mail</b> da Zinga. Fica registrado aqui como modelo para quando um cliente fizer o mesmo caminho.</p>
       <div class="cols">
         <div class="how"><p class="overline">Antes da troca</p><ul>
+          <li>Novo site aprovado no endereço provisório <code>zinga-site.pages.dev</code>.</li>
           <li>Todos os endereços antigos do Wix existem no novo site, ou têm redirecionamento 301.</li>
           <li>Verificação do Search Console, sitemap e robots.txt no lugar.</li>
-          <li>Formulário testado com envio real.</li>
+          <li>Formulário testado com envio real chegando nos três e-mails.</li>
           <li>Teste no celular (390 px), sem rolagem lateral.</li>
         </ul></div>
-        <div class="how"><p class="overline">A troca</p><ol>
-          <li>Netlify → Domain management → Add domain → www.zinga.digital.</li>
-          <li>No painel onde o domínio está registrado, apontar os registros DNS para o Netlify, seguindo exatamente o que o Netlify mostra.</li>
-          <li>Esperar a propagação (minutos a algumas horas) e o certificado HTTPS.</li>
-          <li>Só então desligar o site do Wix.</li>
+        <div class="how"><p class="overline">A troca, na ordem</p><ol>
+          <li>Criar a zona <b>zinga.digital</b> no Cloudflare (plano grátis).</li>
+          <li><b>Recriar antes</b> os registros que já existiam: os de e-mail da GoDaddy (MX, SPF, autodiscover) e as verificações. Mais os do Resend, que envia o formulário.</li>
+          <li>Na <b>GoDaddy</b>, onde o domínio é registrado, trocar os servidores de nome do Wix pelos dois do Cloudflare.</li>
+          <li>Com a zona ativa, ligar <code>www.zinga.digital</code> e <code>zinga.digital</code> ao projeto, com redirecionamento 301 do sem www para o www.</li>
+          <li>Conferir site, formulário, painel e e-mail funcionando.</li>
         </ol></div>
       </div>
+      <p class="note"><b>O Wix não foi cancelado.</b> A conta tem sites de outros clientes. O site novo já não depende dele, mas qualquer cancelamento passa pelo Vinícius.</p>
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">6.7 · Proteções do modo Pro</p><h3 class="h2">O que impede um erro de ir ao ar</h3></div></header>
+      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">6.8 · Proteções do modo Pro</p><h3 class="h2">O que impede um erro de ir ao ar</h3></div></header>
       <dl class="terms">
         <div class="term"><dt>branch protegida</dt><dd>Regra no GitHub que obriga pull request e aprovação para mexer no main. Em repositório privado, esse recurso só existe nos planos pagos do GitHub (Pro ou Team). No plano gratuito, a regra vale por combinado.</dd></div>
-        <div class="term"><dt>prévia obrigatória</dt><dd>Nada vai para o main sem alguém abrir o link da prévia no celular. Se o build quebrar, o Netlify marca o PR com erro e não publica.</dd></div>
-        <div class="term"><dt>um aprovador</dt><dd>Defina quem aprova merge no site. Pelo briefing, é o Vinícius.</dd></div>
-        <div class="term"><dt>voltar atrás</dt><dd>Site quebrou depois do merge? Netlify → Deploys → versão anterior → Publish deploy. Depois peça ao Claude: “reverta o último merge no main”.</dd></div>
-        <div class="term"><dt>segredos</dt><dd>ID do Tag Manager não é segredo. Chave de API é. Chave vai nas variáveis de ambiente do Netlify, nunca no repositório.</dd></div>
-        <div class="term"><dt>custo</dt><dd>Netlify e GitHub têm plano gratuito, com cota de builds. Cada push numa PR gera um build: junte ajustes num commit só quando der.</dd></div>
+        <div class="term"><dt>prévia obrigatória</dt><dd>Nada vai para o main sem alguém abrir o link da prévia no celular. Se o build quebrar, o Cloudflare marca a publicação como falha e o site segue na versão anterior.</dd></div>
+        <div class="term"><dt>um aprovador</dt><dd>Quem diz “pode publicar” no site é o Vinícius.</dd></div>
+        <div class="term"><dt>voltar atrás</dt><dd>Site quebrou depois de publicar? Cloudflare → Workers e Pages → zinga-site → Implantações → versão anterior → ⋯ → Reverter. Depois peça ao Claude: “reverta o último merge no main”.</dd></div>
+        <div class="term"><dt>segredos</dt><dd>ID do Tag Manager não é segredo. Chave de API é: vai em Variáveis e segredos do Cloudflare, marcada como segredo, nunca no repositório.</dd></div>
+        <div class="term"><dt>custo</dt><dd>As 500 publicações por mês são da conta inteira. Se a Zinga hospedar sites de clientes no mesmo Cloudflare, todos dividem essa cota. Junte ajustes num push só quando der.</dd></div>
       </dl>
     </article>
 
     <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">6.8 · Rodar no próprio computador</p><h3 class="h2">Para quem quer ver antes do push</h3></div></header>
+      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">6.9 · Rodar no próprio computador</p><h3 class="h2">Para quem quer ver antes do push</h3></div></header>
       <div class="duo">
         <div class="tree"><pre><span class="c"># uma vez</span>
 git clone https://github.com/ZingaDigital/zinga-site
@@ -1299,9 +1533,13 @@ npm install
 
 <span class="c"># todo dia</span>
 npm run dev        <span class="c"># abre em http://localhost:4321</span>
-npm run build      <span class="c"># o mesmo build que o Netlify roda</span></pre></div>
+npm run build      <span class="c"># o mesmo build que o Cloudflare roda</span>
+
+<span class="c"># com formulário e painel funcionando</span>
+npx wrangler pages dev dist</pre></div>
         <div class="prose">
           <p>Precisa do Node 24 instalado (o arquivo <code>.nvmrc</code> avisa). Pelo GitHub Desktop: File → Clone repository → zinga-site, e depois peça ao Claude Code, com a pasta conectada, para rodar <code>npm install</code> e <code>npm run dev</code>.</p>
+          <p>No <code>npm run dev</code> o formulário mostra erro ao enviar, e é normal: ele só funciona dentro do Cloudflare. Para testar formulário e painel no computador, use o último comando, que simula o Cloudflare.</p>
           <p class="tip"><b>Quando vale a pena:</b> ajuste visual fino, como espaçamento e motion, em que esperar a prévia a cada tentativa atrasa. Para texto e dado, a nuvem com prévia basta.</p>
         </div>
       </div>
@@ -1321,21 +1559,21 @@ npm run build      <span class="c"># o mesmo build que o Netlify roda</span></pr
       <thead><tr><th>Minutos</th><th>Conteúdo</th><th>Ao final, a pessoa sabe</th></tr></thead>
       <tbody>
         <tr class="grp"><th colspan="3">Encontro 1 · Conhecendo o app e organizando</th></tr>
-        <tr><td>00–25</td><td>Parte 1: tela inicial, barra lateral, modelos, modos e limite</td><td>Onde fica cada coisa e qual modelo usar</td></tr>
+        <tr><td>00–25</td><td>Parte 1: Claude ou Claude Code, tela inicial, modelos, modos, limite e funcionalidades</td><td>Qual dos dois usar, onde fica cada coisa e qual modelo usar</td></tr>
         <tr><td>25–60</td><td>Parte 2: projetos, pastas, ambientes, saídas e estrutura de pastas</td><td>Montar a pasta de um cliente no padrão</td></tr>
         <tr><td>60–90</td><td>2.5 a 2.7: AGENTS.md, segundo cérebro e organização pelo Cowork</td><td>Escrever o manual de uma pasta</td></tr>
         <tr class="grp"><th colspan="3">Encontro 2 · Turbinando e trabalhando em paralelo</th></tr>
         <tr><td>00–30</td><td>3.1 e 3.2: botão + e skills</td><td>Chamar e criar uma skill</td></tr>
-        <tr><td>30–60</td><td>3.3 a 3.6: conectores, navegador, design system e rotinas</td><td>Conectar uma ferramenta e criar uma rotina</td></tr>
+        <tr><td>30–60</td><td>3.3 a 3.6: conectores, navegador, design system e rotinas</td><td>Conectar uma ferramenta, criar um design system e uma rotina</td></tr>
         <tr><td>60–90</td><td>Parte 4: conversa lateral, subagentes e projetos com threads</td><td>Rodar tarefas ao mesmo tempo</td></tr>
         <tr class="grp"><th colspan="3">Encontro 3 · GitHub e entrega</th></tr>
-        <tr><td>00–40</td><td>Parte 5: os seis termos, o caminho de uma alteração e as telas</td><td>Ler um repositório e um commit</td></tr>
+        <tr><td>00–40</td><td>Parte 5: os termos, commit, branch e pull request em detalhe, e as telas</td><td>Ler um repositório, um commit e um pull request</td></tr>
         <tr><td>40–70</td><td>Ao vivo: branch, commit, push e pull request pedidos ao Claude</td><td>Fazer o ciclo completo sem digitar comando</td></tr>
         <tr><td>70–90</td><td>Cuidados e dúvidas</td><td>O que pode e o que não pode</td></tr>
       <tr class="grp"><th colspan="3">Encontro 4 · Modo Pro (para quem publica)</th></tr>
         <tr><td>00–20</td><td>6.1 e 6.2: o fluxo e a anatomia do zinga-site</td><td>Ler um repositório de site</td></tr>
         <tr><td>20–60</td><td>6.3 e 6.4 ao vivo: uma alteração do pedido à prévia</td><td>Abrir um PR com prévia sem digitar comando</td></tr>
-        <tr><td>60–80</td><td>6.5 a 6.7: Netlify, domínio e proteções</td><td>Publicar e voltar uma versão</td></tr>
+        <tr><td>60–80</td><td>6.5 a 6.7: Cloudflare, domínio e proteções</td><td>Publicar e voltar uma versão</td></tr>
         <tr><td>80–90</td><td>Quem aprova o quê e dúvidas</td><td>Combinado de aprovação definido</td></tr>
       </tbody>
     </table></div>
@@ -1384,10 +1622,12 @@ npm run build      <span class="c"># o mesmo build que o Netlify roda</span></pr
 
       <div class="tree prompt"><div class="ph"><span class="overline">2.7 · Organizar uma pasta</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Organize a pasta [nome]. Mova os arquivos de cada cliente para clientes/[cliente] no padrão da Zinga (context, referencias, fontes, tipografia, output). Renomeie em minúsculas, sem acento, com data AAAA-MM-DD. O que você não souber de quem é, mande para revisar/. Mostre o plano completo antes de mover qualquer arquivo.</pre></div>
 
+      <div class="tree prompt"><div class="ph"><span class="overline">3.5 · Design system de um cliente</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie o design system da [marca] usando os arquivos anexados: logo em vetor, fontes, manual da marca e peças aprovadas. Use exatamente os hex do manual, sem aproximar. Inclua cores com o uso de cada uma, tipografia com pesos e tamanhos, cards, botões, ícones e modelos de post, capa e página. No fim, liste o que faltou no material e o que você deduziu.</pre></div>
+
       <div class="tree prompt"><div class="ph"><span class="overline">3.6 · Rotina de segunda-feira</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Toda segunda às 8h40: leia meus e-mails e minha agenda da semana. Liste, por cliente, o que estão esperando de nós com prazo, o que está atrasado e as reuniões da semana. Termine com as 3 prioridades do dia.</pre></div>
 
-      <div class="tree prompt"><div class="ph"><span class="overline">5.2 · Ciclo completo no GitHub</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie uma branch chamada [assunto] para esta tarefa. Quando terminar, faça commit com uma descrição clara do que mudou, envie para o GitHub e abra um pull request explicando a alteração em português simples. Não mexa direto no main.</pre></div>
-      <div class="tree prompt"><div class="ph"><span class="overline">6.4 · Alteração no site com prévia</span><button class="pill sm copy" type="button">Copiar</button></div><pre>No repositório zinga-site, [descreva a alteração]. Siga o CLAUDE.md do projeto. Trabalhe numa branch nova, rode npm run build para conferir que nada quebrou, faça commit com uma descrição clara e abra um pull request explicando em português simples o que mudou e onde conferir na prévia do Netlify. Não faça merge.</pre></div>
+      <div class="tree prompt"><div class="ph"><span class="overline">5.5 · Ciclo completo no GitHub</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie uma branch chamada [assunto] para esta tarefa. Quando terminar, faça commit com uma descrição clara do que mudou, envie para o GitHub e abra um pull request explicando a alteração em português simples. Não mexa direto no main.</pre></div>
+      <div class="tree prompt"><div class="ph"><span class="overline">6.4 · Alteração no site com prévia</span><button class="pill sm copy" type="button">Copiar</button></div><pre>No repositório zinga-site, [descreva a alteração]. Leia antes o CLAUDE.md e o PASSAGEM.md. Trabalhe na branch de trabalho indicada no PASSAGEM.md, rode npm run build para conferir que nada quebrou, faça commit com uma descrição clara e push. Me passe o link da prévia do Cloudflare e diga em português simples o que mudou e onde conferir, no celular e no computador. Anote no PASSAGEM.md. Não publique no main até eu dizer “pode publicar”.</pre></div>
 
       <div class="tree prompt"><div class="ph"><span class="overline">6.7 · Checklist antes do merge</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Revise o pull request [número] do zinga-site antes do merge: confira se seguiu o CLAUDE.md, se algum endereço antigo do Wix mudou sem redirecionamento 301, se todas as imagens têm texto alternativo, se não há rolagem lateral em 390 px e se nenhuma chave ou senha entrou no repositório. Liste o que precisa ser corrigido.</pre></div>
     </div>
@@ -1418,14 +1658,16 @@ npm run build      <span class="c"># o mesmo build que o Netlify roda</span></pr
       <div><p class="overline">Fim da trilha</p><h2 class="h1">A pessoa está pronta <span class="acc">quando consegue:</span></h2></div>
     </div>
     <ul class="check">
+      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Dizer se uma tarefa é para o Claude ou para o Claude Code.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Escolher modelo, modo e acompanhar o próprio limite de uso.</li>
+      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Usar /context, /compact, /clear e /rewind na hora certa, sem deixar o contexto passar de 80%.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Abrir o projeto ou a pasta certa antes de pedir qualquer coisa.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Montar a pasta de um cliente no padrão, com AGENTS.md e context/.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Achar onde o Claude salvou um arquivo.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Chamar uma skill e conectar uma ferramenta.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Criar uma rotina que roda sozinha.</li>
-      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Explicar commit, branch, push e pull request com as próprias palavras.</li>
-      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Entregar uma peça no design system da Zinga com a permissão certa.</li>
+      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Explicar commit, branch e pull request e escolher a branch base certa ao abrir uma sessão.</li>
+      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Entregar uma peça no design system da Zinga e criar o design system de um cliente.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Modo Pro: levar uma alteração do pedido ao site no ar, com prévia e aprovação.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Modo Pro: voltar o site para a versão anterior se algo quebrar.</li>
     </ul>
@@ -1451,3 +1693,5 @@ document.querySelectorAll('button.copy').forEach(function (btn) {
 </script>
 </body>
 </html>
+
+</body></html>
