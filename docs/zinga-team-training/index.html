@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.lockform{display:grid;gap:12px;max-width:420px}
+.lockrow{display:flex;gap:10px;flex-wrap:wrap}
+.lockrow input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:12px 16px;border-radius:9999px;border:1px solid var(--hairline);background:var(--glass);color:var(--ink)}
+.lockrow input:focus{outline:2px solid var(--brand-pink);outline-offset:2px}
+.lockmsg{min-height:22px;font-size:14px;color:var(--brand-pink);margin:0}
+</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="azul">
 <head>
@@ -584,7 +590,7 @@ code{overflow-wrap:anywhere}
       <a class="zg-card zg-card--azul card-ink" href="#p3" style="text-decoration:none"><div class="zg-marker">3.</div><h3 class="h3" style="margin-bottom:6px">Turbinando o Claude</h3><p class="muted">Skills, conectores, navegador, design system (o que é e como criar) e rotinas.</p></a>
       <a class="zg-card zg-card--azul card-ink" href="#p4" style="text-decoration:none"><div class="zg-marker">4.</div><h3 class="h3" style="margin-bottom:6px">Trabalho em paralelo</h3><p class="muted">Conversa lateral, tarefas em segundo plano, projetos com threads.</p></a>
       <a class="zg-card zg-card--azul card-ink" href="#p5" style="text-decoration:none"><div class="zg-marker">5.</div><h3 class="h3" style="margin-bottom:6px">GitHub do zero</h3><p class="muted">Commit, branch e pull request em detalhe: o que são, pra que servem e como funcionam.</p></a>
-      <a class="zg-card zg-card--degrade card-ink" href="#p6" style="text-decoration:none"><div class="zg-marker zg-marker--branco">6.</div><h3 class="h3" style="margin-bottom:6px">Modo Pro</h3><p style="color:#ffffffd9">Do repositório ao site no ar: GitHub, prévia, Cloudflare e domínio, com o site da Zinga como exemplo.</p></a>
+      <a class="zg-card zg-card--degrade card-ink" href="#p6" style="text-decoration:none"><div class="zg-marker zg-marker--branco">6.</div><h3 class="h3" style="margin-bottom:6px">Modo Pro</h3><p style="color:#ffffffd9">Do repositório ao site no ar. Acesso restrito, com senha.</p></a>
     </div>
   </div>
 </section>
@@ -1322,229 +1328,16 @@ code{overflow-wrap:anywhere}
 
 <!-- ===================== PARTE 6 · MODO PRO · azul ===================== -->
 <section class="sec" id="p6" data-theme="azul">
-  <div class="bloom" style="left:-200px;top:-160px"></div>
-  <div class="bloom" style="right:-220px;bottom:-200px"></div>
-  <div class="wrap">
-    <div class="part-head"><span class="num">6.</span><p class="overline">Parte 6 · Modo Pro</p><h2 class="h1">Do repositório <span class="acc">ao site no ar.</span></h2><p class="lead">A parte 5 explicou o GitHub. Esta mostra o fluxo completo de quem publica: o Claude trabalha no repositório, o GitHub guarda e revisa, o Cloudflare publica. O exemplo é o novo site da Zinga, o repositório zinga-site.</p></div>
-
-    <article class="topic">
-      <header><div class="zg-tile zg-tile--azul-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-globo"/></svg></div><div><p class="overline">6.1 · O mapa do fluxo</p><h3 class="h2">Quatro lugares, um caminho só</h3></div></header>
-      <div class="ilu"><span class="ilu-tag">Ilustração</span>
-        <svg class="branchsvg" viewBox="0 0 960 250" role="img" aria-label="Fluxo: Claude Code trabalha numa branch, GitHub guarda, Cloudflare gera prévia, merge no main publica em www.zinga.digital">
-          <g font-family="Switzer, system-ui, sans-serif">
-            <rect x="10" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#f50953" stroke-width="2"/>
-            <text x="30" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">1 · CLAUDE CODE</text>
-            <text x="30" y="106" fill="#fff" font-size="16" font-weight="600">Trabalha numa</text>
-            <text x="30" y="128" fill="#fff" font-size="16" font-weight="600">branch na nuvem</text>
-            <rect x="255" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#ffffff40" stroke-width="2"/>
-            <text x="275" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">2 · GITHUB</text>
-            <text x="275" y="106" fill="#fff" font-size="16" font-weight="600">Recebe o push</text>
-            <text x="275" y="128" fill="#fff" font-size="16" font-weight="600">e guarda a versão</text>
-            <rect x="500" y="40" width="200" height="120" rx="18" fill="#052b4f" stroke="#ffffff40" stroke-width="2"/>
-            <text x="520" y="78" fill="#f50953" font-size="12" font-weight="600" letter-spacing="2">3 · CLOUDFLARE</text>
-            <text x="520" y="106" fill="#fff" font-size="16" font-weight="600">Prévia com link</text>
-            <text x="520" y="128" fill="#fff" font-size="16" font-weight="600">para revisar</text>
-            <rect x="745" y="40" width="205" height="120" rx="18" fill="#f50953"/>
-            <text x="765" y="78" fill="#fff" font-size="12" font-weight="600" letter-spacing="2">4 · NO AR</text>
-            <text x="765" y="106" fill="#fff" font-size="16" font-weight="600">Merge no main</text>
-            <text x="765" y="128" fill="#fff" font-size="16" font-weight="600">www.zinga.digital</text>
-            <g stroke="#f50953" stroke-width="3" fill="none" stroke-linecap="round"><path d="M214 100h34"/><path d="M459 100h34"/><path d="M704 100h34"/></g>
-            <g fill="#f50953"><path d="M248 94l9 6-9 6z"/><path d="M493 94l9 6-9 6z"/><path d="M738 94l9 6-9 6z"/></g>
-            <path d="M600 165 C 600 225, 355 225, 355 165" stroke="#a8bcd2" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
-            <text x="380" y="235" fill="#a8bcd2" font-size="13">ajuste pedido na prévia volta como novo commit</text>
-          </g>
-        </svg>
-      </div>
-      <p>O ponto central: <b>ninguém edita o site no ar.</b> Toda mudança nasce numa branch, ganha uma prévia com link próprio, é aprovada e só então vai para o endereço oficial. Se algo sair errado, a versão anterior volta em um clique. Desde 19/11/2026 quem publica o site é o <b>Cloudflare Pages</b>. O Netlify, usado no começo do projeto, ficou parado como reserva.</p>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-pasta"/></svg></div><div><p class="overline">6.2 · Anatomia do repositório</p><h3 class="h2">O que existe dentro do zinga-site</h3></div></header>
-      <div class="duo">
-        <div class="tree"><pre>zinga-site/
-├── <span class="k">CLAUDE.md</span>          <span class="c"># o briefing do projeto</span>
-├── <span class="k">PASSAGEM.md</span>        <span class="c"># o diário: o que foi feito e o que falta</span>
-├── README.md          <span class="c"># como rodar e onde fica cada coisa</span>
-├── astro.config.mjs   <span class="c"># endereço www.zinga.digital, sitemap</span>
-├── package.json       <span class="c"># comandos dev, build e preview</span>
-├── .nvmrc             <span class="c"># versão do Node: 24</span>
-├── referencia/        <span class="c"># protótipo aprovado, não vai pro ar</span>
-├── <span class="k">functions/</span>         <span class="c"># o que roda no Cloudflare</span>
-│   ├── api/contato.js <span class="c"># formulário → e-mail pelo Resend</span>
-│   ├── api/auth.js    <span class="c"># login do painel /admin</span>
-│   └── _middleware.js <span class="c"># o endereço /trescê com acento</span>
-├── public/
-│   ├── _headers       <span class="c"># cache e regras de cada arquivo</span>
-│   └── _routes.json   <span class="c"># onde as funções rodam</span>
-└── src/
-    ├── pages/         <span class="c"># uma página por arquivo</span>
-    ├── components/    <span class="c"># Nav, Footer, WhatsApp, CasePage</span>
-    ├── data/          <span class="c"># telefone, links, listas</span>
-    ├── styles/        <span class="c"># o visual portado do protótipo</span>
-    └── assets/        <span class="c"># fotos reais e textos dos cases</span></pre></div>
-        <div class="prose">
-          <p><b>CLAUDE.md é o chefe do projeto.</b> Diz que o protótipo em <code>referencia/</code> é a fonte da verdade, que só existem dois hex (#002140 e #F50953), quais endereços antigos não podem mudar por causa do SEO e a ordem de trabalho. Toda sessão do Claude lê isso antes de mexer em qualquer arquivo.</p>
-          <p><b>PASSAGEM.md é a memória entre sessões.</b> Cada sessão anota o que publicou, em qual commit, o que ficou pendente e por quê. A próxima sessão lê e continua de onde a outra parou. É o que permite trocar de conversa sem perder o fio.</p>
-          <p><b>functions/ é a parte que não é página.</b> O site é estático, mas três coisas rodam no Cloudflare: o formulário, que manda o e-mail pelo Resend para Maurício, Vinícius e Diego; o login do painel; e o endereço com acento da Trescê.</p>
-          <p><b>A receita de publicação fica no painel do Cloudflare:</b> rodar <code>npm run build</code> e publicar a pasta <code>dist</code>, com Node 24.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-plug"/></svg></div><div><p class="overline">6.3 · Ligando o Claude ao GitHub</p><h3 class="h2">Configuração única, por pessoa</h3></div></header>
-      <div class="cols">
-        <div class="how"><p class="overline">Passo a passo</p><ol>
-          <li>Abrir <b>claude.ai/connect-github</b> e conectar a conta do GitHub.</li>
-          <li>Instalar o <b>Claude GitHub App</b> na conta ZingaDigital.</li>
-          <li>Em github.com → Settings → Applications → Claude → Configure, escolher os repositórios liberados. <b>Repositório novo não entra sozinho:</b> foi exatamente o que travou o design-system-zinga no início deste projeto.</li>
-          <li>No Claude Code, criar um ambiente de nuvem (na Zinga: “Zinga Digital”) e escolher o repositório e a branch antes de começar (print 03b).</li>
-          <li>Conferir em “Verificar status do repositório” se a sessão na nuvem tem acesso.</li>
-        </ol></div>
-        <div class="how"><p class="overline">O que o Claude pode e não pode</p><ul>
-          <li>Pode ler o repositório, criar branch, fazer commit, push e abrir pull request.</li>
-          <li>Cada sessão trabalha numa branch própria. No site, as sessões continuam a mesma branch de trabalho, anotada no PASSAGEM.md.</li>
-          <li>Só publica (merge no main) quando quem aprova manda. No site, a senha é o Vinícius dizer “pode publicar”.</li>
-          <li>Não enxerga senha de serviço nenhum. Chave de API entra pelo cofre do ambiente ou do Cloudflare, nunca colada no chat.</li>
-        </ul></div>
-      </div>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile zg-tile--azul-rosa" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-branch"/></svg></div><div><p class="overline">6.4 · Uma alteração real, do pedido ao ar</p><h3 class="h2">Exemplo: trocar o telefone no site</h3></div></header>
-      <div class="steps">
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">1.</div><h4 class="h3">Pedir</h4><p class="muted">Ambiente Zinga Digital, repo zinga-site, branch de trabalho. “Troque o telefone fixo do site para (54) 0000-0000.”</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">2.</div><h4 class="h3">Claude faz</h4><p class="muted">Acha o número em <code>src/data/site.ts</code>, edita, roda o build para conferir, faz commit e push.</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">3.</div><h4 class="h3">Prévia</h4><p class="muted">O Cloudflare publica a branch num link próprio em um ou dois minutos. Se houver pull request, ele comenta o link no PR.</p></div>
-        <div class="zg-card zg-card--azul card-ink"><div class="zg-marker">4.</div><h4 class="h3">Revisar</h4><p class="muted">Abrir a prévia no celular e no computador. Pediu ajuste? Responda na mesma conversa e vira novo commit, com nova prévia.</p></div>
-        <div class="zg-card zg-card--degrade card-ink"><div class="zg-marker zg-marker--branco">5.</div><h4 class="h3">Publicar</h4><p style="color:#ffffffd9">“Pode publicar.” A branch entra no main e o Cloudflare põe em www.zinga.digital em poucos minutos.</p></div>
-      </div>
-      <div class="ilu"><span class="ilu-tag">Ilustração · a prévia de uma branch</span>
-        <div class="mock">
-          <div class="row"><span class="k">Projeto</span><span>zinga-site · Cloudflare Pages</span></div>
-          <div class="row"><span class="k">Branch</span><span>claude/telefone-novo · 1 commit</span></div>
-          <div class="row"><span class="k">Status</span><span><span style="color:#7bd88f">✓ Sucesso</span> · build em 1 min 40 s</span></div>
-          <div class="row"><span class="k">Prévia</span><span>claude-telefone-novo.zinga-site.pages.dev</span></div>
-          <div class="row"><span class="k">Revisão</span><span>Aguardando o “pode publicar” do Vinícius</span></div>
-        </div>
-      </div>
-      <p class="tip"><b>Endereço da prévia:</b> é o nome da branch, trocando barra por hífen, seguido de <code>.zinga-site.pages.dev</code>. O Cloudflare corta o nome em 28 letras: a branch <code>claude/gifted-heisenberg-qy6zse</code> virou <code>claude-gifted-heisenberg-qy6.zinga-site.pages.dev</code>. Cada publicação também ganha um link fixo próprio, que não muda.</p>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-crescimento"/></svg></div><div><p class="overline">6.5 · Cloudflare Pages</p><h3 class="h2">O lugar onde o site mora</h3></div></header>
-      <div class="cols">
-        <div class="how"><p class="overline">Como foi conectado (uma vez só)</p><ol>
-          <li>dash.cloudflare.com → Workers e Pages → Criar → Pages → Conectar ao Git.</li>
-          <li>Autorizar o Cloudflare no GitHub só no repositório zinga-site.</li>
-          <li>Build <code>npm run build</code>, pasta de saída <code>dist</code>, branch de produção <code>main</code>.</li>
-          <li>Em Configurações → Variáveis e segredos: <code>NODE_VERSION=24</code>, a chave do Resend, as duas do login do GitHub e o endereço do painel. As chaves ficam como <b>segredo</b>: ninguém lê depois de salvas.</li>
-          <li>Primeira publicação no endereço provisório <code>zinga-site.pages.dev</code>, para testar antes do domínio.</li>
-        </ol></div>
-        <div class="how"><p class="overline">O que ele faz sozinho</p><ul>
-          <li><b>Publicação oficial</b> a cada mudança no main.</li>
-          <li><b>Prévia</b> a cada push em qualquer outra branch, com link próprio.</li>
-          <li><b>HTTPS</b> automático e gratuito.</li>
-          <li><b>Funções:</b> o formulário (e-mail pelo Resend) e o login do painel rodam nele.</li>
-          <li><b>Histórico</b> de todas as publicações: qualquer versão antiga volta ao ar.</li>
-        </ul></div>
-      </div>
-      <div class="gbox"><table class="gloss">
-        <thead><tr><th>Por que saiu do Netlify</th><th>Netlify grátis</th><th>Cloudflare Pages grátis</th></tr></thead>
-        <tbody>
-          <tr><td>Selo no site</td><td>“Powered by Netlify”</td><td>Sem selo</td></tr>
-          <tr><td>Publicações</td><td>Cada uma gasta 15 de 300 créditos por mês (cerca de 20)</td><td>500 por mês, somando prévias e oficiais</td></tr>
-          <tr><td>Formulário e login</td><td>Netlify Forms e o login deles</td><td>Funções próprias: 100 mil acessos por dia</td></tr>
-          <tr><td>Visitas</td><td>Contam nos créditos</td><td>Não são cobradas</td></tr>
-        </tbody>
-      </table></div>
-      <div class="ilu"><span class="ilu-tag">Ilustração · lista de publicações</span>
-        <div class="mock">
-          <div class="row"><span class="k"><span style="color:#7bd88f">Produção</span></span><span>main · 042e48c · Clientes: 10 logos novos · há 3 dias</span></div>
-          <div class="row"><span class="k">Prévia</span><span>claude/gifted-heisenberg · Sites como quinta frente · há 5 dias</span></div>
-          <div class="row"><span class="k">Anterior</span><span>main · b33fded · botão de som no motion · <span style="color:#f50953">⋯ → Reverter para esta implantação</span></span></div>
-        </div>
-      </div>
-      <p class="tip"><b>O painel /admin também publica.</b> Editar um case em www.zinga.digital/admin e clicar em Publicar grava um commit no main, e o Cloudflare põe no ar. Cada clique é uma das 500 publicações do mês: junte as alterações e publique de uma vez.</p>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">6.6 · Prévia com senha</p><h3 class="h2">Mostrar ao cliente sem deixar aberto ao mundo</h3></div></header>
-      <p>Por padrão, todo link de prévia do Cloudflare é público: quem tiver o endereço abre. Dá para fechar, de dois jeitos. O primeiro é o recomendado.</p>
-      <div class="cols">
-        <div class="how"><p class="overline">1 · Cloudflare Access (login por e-mail)</p><ol>
-          <li>Cloudflare → Workers e Pages → zinga-site → Configurações → Geral → <b>Ativar política de acesso</b>.</li>
-          <li>A partir daí, quem abre uma prévia digita o e-mail e recebe um código de acesso. Só entra quem estiver na lista.</li>
-          <li>Na lista: os e-mails @zinga.digital e o e-mail do cliente que vai aprovar. Tirar alguém da lista corta o acesso na hora.</li>
-          <li>Grátis para até 50 pessoas.</li>
-        </ol></div>
-        <div class="how"><p class="overline">2 · Uma senha única para todos</p><ul>
-          <li>Não é botão do painel: é uma função no código do site que pede usuário e senha antes de abrir a página. O site já tem a pasta <code>functions/</code>, então o Claude faz isso em poucos minutos.</li>
-          <li>A senha fica em Variáveis e segredos do Cloudflare, marcada como segredo, nunca no repositório.</li>
-          <li>A função precisa valer só para os endereços de prévia. Se pegar o www.zinga.digital, o site oficial fica trancado, inclusive para o Google.</li>
-          <li>Ponto fraco: a senha circula por WhatsApp, e não dá para saber quem entrou nem tirar uma pessoa só.</li>
-        </ul></div>
-      </div>
-      <p class="tip"><b>O que fica de fora:</b> a política de acesso tranca os links de prévia. O site oficial em www.zinga.digital e o endereço provisório <code>zinga-site.pages.dev</code> continuam públicos, como devem ser. Para site de cliente que ainda não pode aparecer, a mesma ideia vale: Access no endereço inteiro até o lançamento.</p>
-      <div class="tree prompt"><div class="ph"><span class="overline">Prompt · senha única nas prévias</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie uma função em functions/_middleware.js que peça usuário e senha (autenticação básica) só nos endereços de prévia do zinga-site.pages.dev. O www.zinga.digital e o zinga-site.pages.dev continuam abertos. A senha vem da variável PREVIEW_PASSWORD, que eu vou cadastrar como segredo no Cloudflare. Faça numa branch nova e me mande o link da prévia para eu testar.</pre></div>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-globo"/></svg></div><div><p class="overline">6.7 · Domínio</p><h3 class="h2">Como zinga.digital saiu do Wix (feito em 19/11)</h3></div></header>
-      <p>Foi o passo mais delicado do projeto, porque o mesmo domínio carrega o site e o <b>e-mail</b> da Zinga. Fica registrado aqui como modelo para quando um cliente fizer o mesmo caminho.</p>
-      <div class="cols">
-        <div class="how"><p class="overline">Antes da troca</p><ul>
-          <li>Novo site aprovado no endereço provisório <code>zinga-site.pages.dev</code>.</li>
-          <li>Todos os endereços antigos do Wix existem no novo site, ou têm redirecionamento 301.</li>
-          <li>Verificação do Search Console, sitemap e robots.txt no lugar.</li>
-          <li>Formulário testado com envio real chegando nos três e-mails.</li>
-          <li>Teste no celular (390 px), sem rolagem lateral.</li>
-        </ul></div>
-        <div class="how"><p class="overline">A troca, na ordem</p><ol>
-          <li>Criar a zona <b>zinga.digital</b> no Cloudflare (plano grátis).</li>
-          <li><b>Recriar antes</b> os registros que já existiam: os de e-mail da GoDaddy (MX, SPF, autodiscover) e as verificações. Mais os do Resend, que envia o formulário.</li>
-          <li>Na <b>GoDaddy</b>, onde o domínio é registrado, trocar os servidores de nome do Wix pelos dois do Cloudflare.</li>
-          <li>Com a zona ativa, ligar <code>www.zinga.digital</code> e <code>zinga.digital</code> ao projeto, com redirecionamento 301 do sem www para o www.</li>
-          <li>Conferir site, formulário, painel e e-mail funcionando.</li>
-        </ol></div>
-      </div>
-      <p class="note"><b>O Wix não foi cancelado.</b> A conta tem sites de outros clientes. O site novo já não depende dele, mas qualquer cancelamento passa pelo Vinícius.</p>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-escudo"/></svg></div><div><p class="overline">6.8 · Proteções do modo Pro</p><h3 class="h2">O que impede um erro de ir ao ar</h3></div></header>
-      <dl class="terms">
-        <div class="term"><dt>branch protegida</dt><dd>Regra no GitHub que obriga pull request e aprovação para mexer no main. Em repositório privado, esse recurso só existe nos planos pagos do GitHub (Pro ou Team). No plano gratuito, a regra vale por combinado.</dd></div>
-        <div class="term"><dt>prévia obrigatória</dt><dd>Nada vai para o main sem alguém abrir o link da prévia no celular. Se o build quebrar, o Cloudflare marca a publicação como falha e o site segue na versão anterior.</dd></div>
-        <div class="term"><dt>um aprovador</dt><dd>Quem diz “pode publicar” no site é o Vinícius.</dd></div>
-        <div class="term"><dt>voltar atrás</dt><dd>Site quebrou depois de publicar? Cloudflare → Workers e Pages → zinga-site → Implantações → versão anterior → ⋯ → Reverter. Depois peça ao Claude: “reverta o último merge no main”.</dd></div>
-        <div class="term"><dt>segredos</dt><dd>ID do Tag Manager não é segredo. Chave de API é: vai em Variáveis e segredos do Cloudflare, marcada como segredo, nunca no repositório.</dd></div>
-        <div class="term"><dt>custo</dt><dd>As 500 publicações por mês são da conta inteira. Se a Zinga hospedar sites de clientes no mesmo Cloudflare, todos dividem essa cota. Junte ajustes num push só quando der.</dd></div>
-      </dl>
-    </article>
-
-    <article class="topic">
-      <header><div class="zg-tile" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#g-terminal"/></svg></div><div><p class="overline">6.9 · Rodar no próprio computador</p><h3 class="h2">Para quem quer ver antes do push</h3></div></header>
-      <div class="duo">
-        <div class="tree"><pre><span class="c"># uma vez</span>
-git clone https://github.com/ZingaDigital/zinga-site
-cd zinga-site
-npm install
-
-<span class="c"># todo dia</span>
-npm run dev        <span class="c"># abre em http://localhost:4321</span>
-npm run build      <span class="c"># o mesmo build que o Cloudflare roda</span>
-
-<span class="c"># com formulário e painel funcionando</span>
-npx wrangler pages dev dist</pre></div>
-        <div class="prose">
-          <p>Precisa do Node 24 instalado (o arquivo <code>.nvmrc</code> avisa). Pelo GitHub Desktop: File → Clone repository → zinga-site, e depois peça ao Claude Code, com a pasta conectada, para rodar <code>npm install</code> e <code>npm run dev</code>.</p>
-          <p>No <code>npm run dev</code> o formulário mostra erro ao enviar, e é normal: ele só funciona dentro do Cloudflare. Para testar formulário e painel no computador, use o último comando, que simula o Cloudflare.</p>
-          <p class="tip"><b>Quando vale a pena:</b> ajuste visual fino, como espaçamento e motion, em que esperar a prévia a cada tentativa atrasa. Para texto e dado, a nuvem com prévia basta.</p>
-        </div>
-      </div>
-    </article>
+  <div class="bloom" style="right:-200px;top:-160px"></div>
+  <div class="wrap" id="p6-lock">
+    <div class="part-head"><span class="num">6.</span><p class="overline">Parte 6 · acesso restrito</p><h2 class="h1">Modo <span class="acc">Pro.</span></h2><p class="lead">Esta parte é fechada. Quem tem a senha, abre.</p></div>
+    <form class="lockform" autocomplete="off">
+      <label for="p6-pass" class="overline">Senha</label>
+      <div class="lockrow"><input id="p6-pass" type="password" required autocomplete="current-password"><button class="pill" type="submit">Abrir</button></div>
+      <p class="lockmsg" aria-live="polite"></p>
+    </form>
   </div>
+  <script type="application/json" id="p6-data">{"s":"TYFU5erNWfUsC/fACmX8sw==","i":"GTEJd6DmJRV+su64","n":600000,"c":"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"}</script>
 </section>
 
 <!-- ROTEIRO · claro -->
@@ -1552,7 +1345,7 @@ npx wrangler pages dev dist</pre></div>
   <div class="bloom" style="left:-220px;bottom:-200px"></div>
   <div class="wrap">
     <div class="shead">
-      <div><p class="overline">Para quem conduz</p><h2 class="h1">Quatro encontros <span class="acc">de 90 minutos.</span></h2></div>
+      <div><p class="overline">Para quem conduz</p><h2 class="h1">Três encontros <span class="acc">de 90 minutos.</span></h2></div>
       <p class="lead">Uma parte do guia por bloco, sempre com a tela do app aberta ao lado. Não passe tudo de uma vez.</p>
     </div>
     <div class="tbox"><table>
@@ -1570,11 +1363,6 @@ npx wrangler pages dev dist</pre></div>
         <tr><td>00–40</td><td>Parte 5: os termos, commit, branch e pull request em detalhe, e as telas</td><td>Ler um repositório, um commit e um pull request</td></tr>
         <tr><td>40–70</td><td>Ao vivo: branch, commit, push e pull request pedidos ao Claude</td><td>Fazer o ciclo completo sem digitar comando</td></tr>
         <tr><td>70–90</td><td>Cuidados e dúvidas</td><td>O que pode e o que não pode</td></tr>
-      <tr class="grp"><th colspan="3">Encontro 4 · Modo Pro (para quem publica)</th></tr>
-        <tr><td>00–20</td><td>6.1 e 6.2: o fluxo e a anatomia do zinga-site</td><td>Ler um repositório de site</td></tr>
-        <tr><td>20–60</td><td>6.3 e 6.4 ao vivo: uma alteração do pedido à prévia</td><td>Abrir um PR com prévia sem digitar comando</td></tr>
-        <tr><td>60–80</td><td>6.5 a 6.7: Cloudflare, domínio e proteções</td><td>Publicar e voltar uma versão</td></tr>
-        <tr><td>80–90</td><td>Quem aprova o quê e dúvidas</td><td>Combinado de aprovação definido</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -1627,9 +1415,7 @@ npx wrangler pages dev dist</pre></div>
       <div class="tree prompt"><div class="ph"><span class="overline">3.6 · Rotina de segunda-feira</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Toda segunda às 8h40: leia meus e-mails e minha agenda da semana. Liste, por cliente, o que estão esperando de nós com prazo, o que está atrasado e as reuniões da semana. Termine com as 3 prioridades do dia.</pre></div>
 
       <div class="tree prompt"><div class="ph"><span class="overline">5.5 · Ciclo completo no GitHub</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Crie uma branch chamada [assunto] para esta tarefa. Quando terminar, faça commit com uma descrição clara do que mudou, envie para o GitHub e abra um pull request explicando a alteração em português simples. Não mexa direto no main.</pre></div>
-      <div class="tree prompt"><div class="ph"><span class="overline">6.4 · Alteração no site com prévia</span><button class="pill sm copy" type="button">Copiar</button></div><pre>No repositório zinga-site, [descreva a alteração]. Leia antes o CLAUDE.md e o PASSAGEM.md. Trabalhe na branch de trabalho indicada no PASSAGEM.md, rode npm run build para conferir que nada quebrou, faça commit com uma descrição clara e push. Me passe o link da prévia do Cloudflare e diga em português simples o que mudou e onde conferir, no celular e no computador. Anote no PASSAGEM.md. Não publique no main até eu dizer “pode publicar”.</pre></div>
 
-      <div class="tree prompt"><div class="ph"><span class="overline">6.7 · Checklist antes do merge</span><button class="pill sm copy" type="button">Copiar</button></div><pre>Revise o pull request [número] do zinga-site antes do merge: confira se seguiu o CLAUDE.md, se algum endereço antigo do Wix mudou sem redirecionamento 301, se todas as imagens têm texto alternativo, se não há rolagem lateral em 390 px e se nenhuma chave ou senha entrou no repositório. Liste o que precisa ser corrigido.</pre></div>
     </div>
   </div>
 </section>
@@ -1668,8 +1454,6 @@ npx wrangler pages dev dist</pre></div>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Criar uma rotina que roda sozinha.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Explicar commit, branch e pull request e escolher a branch base certa ao abrir uma sessão.</li>
       <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Entregar uma peça no design system da Zinga e criar o design system de um cliente.</li>
-      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Modo Pro: levar uma alteração do pedido ao site no ar, com prévia e aprovação.</li>
-      <li><span class="zg-tile zg-tile--branco-rosa" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#g-resultado"/></svg></span>Modo Pro: voltar o site para a versão anterior se algo quebrar.</li>
     </ul>
   </div>
 </section>
@@ -1682,14 +1466,31 @@ npx wrangler pages dev dist</pre></div>
 </footer>
 
 <script>
-document.querySelectorAll('button.copy').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var text = btn.closest('.prompt').querySelector('pre').innerText;
-    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copiar'; }, 1600); };
-    try { navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, function () { done('Selecione e copie'); }); }
-    catch (e) { done('Selecione e copie'); }
-  });
+document.addEventListener('click', function (ev) {
+  var btn = ev.target.closest && ev.target.closest('button.copy'); if (!btn) return;
+  var text = btn.closest('.prompt').querySelector('pre').innerText;
+  var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copiar'; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, function () { done('Selecione e copie'); }); }
+  catch (e) { done('Selecione e copie'); }
 });
+(function () {
+  var form = document.querySelector('.lockform'); if (!form) return;
+  var msg = form.querySelector('.lockmsg');
+  var b64 = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var d = JSON.parse(document.getElementById('p6-data').textContent);
+    msg.textContent = 'Abrindo...';
+    try {
+      var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(form.querySelector('input').value), 'PBKDF2', false, ['deriveKey']);
+      var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(d.s), iterations: d.n, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      var out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(d.i) }, key, b64(d.c));
+      var sec = document.getElementById('p6');
+      sec.innerHTML = new TextDecoder().decode(out);
+      sec.scrollIntoView();
+    } catch (e) { msg.textContent = 'Senha incorreta.'; }
+  });
+})();
 </script>
 </body>
 </html>
