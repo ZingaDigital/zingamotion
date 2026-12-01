@@ -20,4 +20,21 @@ Como acionar: traga as referências e um prompt simples ("vídeo de lançamento 
 | `prompts/critica.txt` | passada de crítica com notas e os 3 maiores problemas |
 | `docs-modelo/` | lista de planos, guia de animação, estado da produção, regras do estúdio |
 
+## edicao-falada
+Edição de vídeo filmado de gente falando, com motion preso à pessoa: legenda palavra a palavra, decupagem de erro e
+silêncio, recado falado para o editor durante a gravação ("Zinga, anota ..."), câmera que segue o rosto, 16:9 para
+9:16, texto atrás da pessoa, elemento preso na mão ou no ombro, foto com paralaxe. Tudo local e de licença
+comercial: WhisperX, FFmpeg, YuNet, MediaPipe, BEN2, Depth Anything V2 Small. O motion sai do mesmo motor
+`seek(t)` da motion-reel, renderizado em camadas transparentes (`render.mjs --alfa --camada atras|frente`) e
+composto sobre o vídeo com o recorte da pessoa no meio.
+
+Feita para rodar na máquina (Windows + NVIDIA, a partir de 4 GB de vídeo). Precisa da motion-reel ao lado.
+Comece por `.claude/skills/edicao-falada/PRIMEIRO-TESTE.md`.
+
+| Pasta | O que tem |
+|---|---|
+| `SKILL.md` | pipeline com portões, ferramentas e licenças, API dos planos, padrões de texto |
+| `analise/` | checar, ingerir, transcrever, decupar, rosto, pontos, enquadrar, recorte, profundidade, conferir, montar, compor |
+| `modelo/` | filme que lê os dados da análise (`lib/filmado.js`) e um plano de exemplo |
+
 `CLAUDE.md` na raiz traz as regras do estúdio que valem para todo filme deste repositório.

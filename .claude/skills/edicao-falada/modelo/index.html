@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Filme falado</title>
+<style>
+  /* fontes da marca: copie os .woff2 para fonts/ e declare aqui. Uma de título, uma de interface. */
+  :root { --titulo: system-ui, sans-serif; --interface: system-ui, sans-serif; }
+  html, body { margin: 0; background: #111; }
+  .alfa, .alfa body { background: transparent; }   /* html E body: qualquer um pintado deixa a camada opaca */
+  #palco { position: relative; overflow: hidden; }
+  #video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }  /* só na prévia */
+  #planos { position: absolute; inset: 0; z-index: 1; }
+  .plano { position: absolute; inset: 0; overflow: hidden; }
+</style>
+<script src="lib/motion.js"></script>
+<script src="lib/audio.js"></script>
+<script src="lib/nucleo.js"></script>
+<script src="lib/filmado.js"></script>
+<!-- um arquivo por trecho do roteiro; cada um registra Z.cena(() => { Z.plano({...}) }) -->
+<script src="planos/exemplo.js"></script>
+</head>
+<body>
+<div id="palco"><div id="planos"></div></div>
+<script>
+const Q = new URLSearchParams(location.search);
+const RENDER = Q.has('render');
+if (Z.ALFA) document.documentElement.classList.add('alfa');
+let DURACAO = 1;
+
+window.ready = (async () => {
+  DURACAO = await Z.carregaDados();               // tamanho, fps e duração vêm da base filmada
+  window.FILM = { width: Z.W, height: Z.H, fps: Z.FPS, duration: DURACAO };
+  const palco = document.getElementById('palco');
+  palco.style.width = Z.W + 'px'; palco.style.height = Z.H + 'px';
+  if (!RENDER) {                                    // prévia no navegador: o vídeo filmado embaixo
+    const v = document.createElement('video');
+    Object.assign(v, { id: 'video', src: 'midia/base.mp4', muted: false, controls: false, loop: true, playsInline: true });
+    palco.prepend(v);
+  }
+  await document.fonts.ready;                       // antes de montar: planos medem texto na fonte certa
+  for (const cena of Z.roteiro) cena();              // planos ancorados em palavras: só depois dos dados
+  const host = document.getElementById('planos');
+  Z.planos.sort((a, b) => a.z - b.z);
+  for (const p of Z.planos) {
+    p.el = Z.div(host, { inset: '0px', zIndex: p.z }, 'plano');
+    await p.montar?.(p.el, Z);
+  }
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+})();
+
+window.seek = function (t) {
+  for (const p of Z.planos) {
+    const ativo = Z.naCamada(p) && t >= p.inicio && t < p.fim;
+    p.el.style.display = ativo ? '' : 'none';
+    if (ativo) p.seek(t, p.el, Z);
+  }
+};
+
+// Som do motion (efeitos nos acertos, opcional). A voz vem do vídeo; o compor.py mistura e põe em -14 LUFS.
+window.renderAudio = async function () {
+  const planosComSom = Z.planos.filter((p) => p.som);
+  if (!planosComSom.length) return null;
+  const SR = 48000;
+  const ctx = new OfflineAudioContext(2, Math.round(SR * DURACAO), SR);
+  const S = makeSynth(ctx, 0x2a1b);
+  for (const p of planosComSom) p.som(S, Z);
+  return S.exportar(0.4);
+};
+
+if (!RENDER) {
+  window.ready.then(() => {
+    const v = document.getElementById('video');
+    const tick = () => { seek(v.currentTime); requestAnimationFrame(tick); };
+    document.body.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
+    tick();
+  });
+}
+</script>
+</body>
+</html>
