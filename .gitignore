@@ -4,3 +4,7 @@ resultados/
 .tmp-*
 *.mp4
 *.wav
+__pycache__/
+.venv-edicao/
+*.mov
+*.mkv
