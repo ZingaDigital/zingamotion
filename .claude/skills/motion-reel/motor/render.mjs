@@ -9,6 +9,9 @@
 //   node render.mjs <pasta> --rascunho          animático: metade da resolução, 15 fps, codificação rápida
 //   node render.mjs <pasta> --from 4 --to 6.5 --no-audio --nome t1   só os segundos afetados (depois: emenda.py)
 //   opções: --fps 30  --crf 16  --formato 9x16|1x1|16x9 (vai pra página como ?formato=)  --nome x (sufixo)
+//   node render.mjs <pasta> --alfa [--camada atras|frente]   fundo transparente -> out/<nome>[-camada].mov
+//                                (ProRes 4444 com alfa, sem som; a página recebe ?alfa=1&camada=...).
+//                                Para pôr motion sobre vídeo filmado (skill edicao-falada / compor.py).
 //
 // Contrato da página (index.html dentro da pasta do filme):
 //   window.FILM = { width, height, fps, duration }
@@ -31,7 +34,7 @@ const opt = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const positional = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(fps|crf|from|to|sub|at|cols|nome|formato)$/));
+const positional = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.match(/^--(fps|crf|from|to|sub|at|cols|nome|formato|camada)$/));
 
 const filmDir = path.resolve(positional[0] ?? 'films/teste');
 const filmName = path.basename(filmDir);
@@ -40,7 +43,9 @@ const outDir = path.resolve('out');
 const tmpDir = path.join(outDir, `.tmp-${filmName}-${process.pid}`);
 const formato = opt('formato');
 const rascunho = flag('rascunho');
-const sufixo = (formato ? `-${formato}` : '') + (rascunho ? '-rascunho' : '') + (opt('nome') ? `-${opt('nome')}` : '');
+const alfa = flag('alfa');
+const camada = opt('camada');
+const sufixo = (formato ? `-${formato}` : '') + (camada ? `-${camada}` : '') + (rascunho ? '-rascunho' : '') + (opt('nome') ? `-${opt('nome')}` : '');
 
 if (!existsSync(path.join(filmDir, 'index.html'))) {
   console.error(`Não achei ${path.join(filmDir, 'index.html')}`);
@@ -60,13 +65,15 @@ function enforceContract() {
 const NO_CSS_MOTION = '*,*::before,*::after{transition:none!important;animation:none!important}';
 
 const server = await serve(filmDir);
-const url = `http://127.0.0.1:${server.address().port}/index.html?render=1${formato ? `&formato=${formato}` : ''}`;
+const url = `http://127.0.0.1:${server.address().port}/index.html?render=1${formato ? `&formato=${formato}` : ''}` +
+  `${alfa ? '&alfa=1' : ''}${camada ? `&camada=${camada}` : ''}`;
 const browser = await chromium.launch();
 
 try {
   const probe = await browser.newPage();
   await probe.goto(url);
-  const film = await probe.evaluate(() => window.FILM);
+  // espera o ready: página que lê dados (edicao-falada) só sabe o tamanho e a duração depois de carregá-los
+  const film = await probe.evaluate(async () => { await window.ready; return window.FILM; });
   await probe.close();
   if (!film?.width || !film?.height || !film?.duration) throw new Error('A página precisa definir window.FILM = { width, height, fps, duration }');
 
@@ -83,7 +90,7 @@ try {
 
   const shot = async (t) => {
     await page.evaluate((t) => window.seek(t), t);
-    return page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide' });
+    return page.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', omitBackground: alfa });
   };
   const checkViolations = async () => {
     const v = await page.evaluate(() => [...new Set(window.__violations)]);
@@ -142,11 +149,14 @@ try {
     console.log(`Folha: ${out} (${list.length} quadros)`);
   } else {
     const total = Math.round((to - from) * fps);
-    const silent = path.join(tmpDir, 'video.mp4');
+    const silent = alfa ? path.join(outDir, `${filmName}${sufixo}.mov`) : path.join(tmpDir, 'video.mp4');
+    const codec = alfa
+      ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', '-vendor', 'apl0', '-alpha_bits', '16']
+      : ['-c:v', 'libx264', '-preset', rascunho ? 'veryfast' : 'slow', '-crf', String(opt('crf', rascunho ? 23 : 16)), '-pix_fmt', 'yuv420p'];
     const started = Date.now();
+    await mkdir(outDir, { recursive: true });
     await run('ffmpeg', ['-hide_banner', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
-      '-c:v', 'libx264', '-preset', rascunho ? 'veryfast' : 'slow', '-crf', String(opt('crf', rascunho ? 23 : 16)), '-pix_fmt', 'yuv420p',
-      '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', silent], async (stdin) => {
+      ...codec, '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', silent], async (stdin) => {
       for (let i = 0; i < total; i++) {
         const png = await shot(from + i / fps);
         if (!stdin.write(png)) await new Promise((ok) => stdin.once('drain', ok));
@@ -157,10 +167,10 @@ try {
     process.stdout.write('\n');
     await checkViolations();
 
-    const final = path.join(outDir, `${filmName}${sufixo}.mp4`);
-    const wav = flag('no-audio') ? null : await somDaPagina(page, path.join(tmpDir, 'audio-bruto.wav'));
+    const final = alfa ? silent : path.join(outDir, `${filmName}${sufixo}.mp4`);
+    const wav = flag('no-audio') || alfa ? null : await somDaPagina(page, path.join(tmpDir, 'audio-bruto.wav'));
     if (wav) await finalizaSom({ wav, video: silent, saida: final, tmp: tmpDir, de: from });
-    else await run('ffmpeg', ['-hide_banner', '-y', '-i', silent, '-c', 'copy', '-movflags', '+faststart', final]);
+    else if (!alfa) await run('ffmpeg', ['-hide_banner', '-y', '-i', silent, '-c', 'copy', '-movflags', '+faststart', final]);
     console.log(`Render: ${final} (${total} quadros, ${rascunho ? film.width / 2 : film.width}x${rascunho ? film.height / 2 : film.height}@${fps}, ${((Date.now() - started) / 1000).toFixed(1)}s)`);
   }
 } catch (e) {
